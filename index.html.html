@@ -1,0 +1,2560 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rio Pardo Tubulações e Serviços | Ribas do Rio Pardo - MS</title>
+  <meta name="description" content="Soluções técnicas completas em manutenção, fabricação e montagem de spools, soldagem qualificada, paradas programadas (PG) e testes hidrostáticos/comissionamento em Ribas do Rio Pardo - MS." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Rajdhani, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            petrol: {
+              DEFAULT: '#0F344C',
+              dark: '#081E2E',
+              light: '#164A6B',
+              950: '#05131E'
+            },
+            industrial: {
+              DEFAULT: '#F36C21',
+              vibrant: '#FF6B00',
+              dark: '#D45510',
+              light: '#FF8A47'
+            },
+            steel: {
+              DEFAULT: '#4A5568',
+              light: '#718096',
+              dark: '#2D3748'
+            },
+            electric: '#0EA5E9',
+            emerald: '#10B981'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            tech: ['Rajdhani', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Industrial Grid Pattern & Subtle Blueprint Effects */
+    .bg-blueprint {
+      background-color: #081E2E;
+      background-image:
+        linear-gradient(to right, rgba(14, 165, 233, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 165, 233, 0.07) 1px, transparent 1px),
+        radial-gradient(circle at 80% 20%, rgba(243, 108, 33, 0.16), transparent 45%);
+      background-size: 32px 32px, 32px 32px, 100% 100%;
+    }
+
+    .bg-blueprint-light {
+      background-color: #F8FAFC;
+      background-image:
+        linear-gradient(to right, rgba(15, 52, 76, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 52, 76, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Smooth View Transitions */
+    .page-view {
+      display: none;
+      animation: fadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].rp-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      outline: none;
+    }
+    input[type="range"].rp-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #F36C21;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(8, 30, 46, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"].rp-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #FF6B00;
+    }
+
+    /* Pulse Hotspot for Isometric Spool */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .hotspot-ring {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pulseRing 2.2s infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #081E2E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E4E6E;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F36C21;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-industrial selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- TOP UTILITY BAR                                                       -->
+  <!-- ===================================================================== -->
+  <div class="bg-petrol-dark text-slate-300 text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5 text-slate-200 font-medium">
+          <i class="fa-solid fa-location-dot text-industrial"></i>
+          Ribas do Rio Pardo – MS | Polo Industrial & Celulose
+        </span>
+        <span class="hidden md:inline-flex items-center gap-1.5 text-emerald font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+          Mobilização 24/7 & Paradas (PG)
+        </span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[11px]">
+        <span class="hidden sm:inline text-slate-400">ASME IX • B31.3 • B16.5 • AWS D1.1 • NR-13</span>
+        <button onclick="navigateTo('home', 'contato')" class="text-industrial-light hover:text-white font-semibold transition flex items-center gap-1">
+          <i class="fa-solid fa-headset"></i> Plantão Técnico
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FIXED HEADER & MULTI-PAGE NAVIGATION                                  -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-petrol/95 backdrop-blur-md border-b border-white/15 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo (Custom SVG RP Intertwined with Pipes & Flanges) -->
+        <a href="#home" data-route="home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-12 h-12 rounded-xl bg-petrol-dark border border-white/15 p-1.5 flex items-center justify-center shadow-inner group-hover:border-industrial transition">
+            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Rio Pardo Tubulações">
+              <!-- Outer Piping Ring & Flanges -->
+              <circle cx="32" cy="32" r="26" stroke="#0EA5E9" stroke-width="2.5" stroke-dasharray="10 4" opacity="0.65"/>
+              <!-- Top & Bottom Flange Bolts -->
+              <rect x="27" y="2" width="10" height="4" rx="1" fill="#F36C21"/>
+              <rect x="27" y="58" width="10" height="4" rx="1" fill="#F36C21"/>
+              <rect x="2" y="27" width="4" height="10" rx="1" fill="#0EA5E9"/>
+              <rect x="58" y="27" width="4" height="10" rx="1" fill="#0EA5E9"/>
+              <!-- Tubular R -->
+              <path d="M16 46V18H28C32.4 18 35.5 20.6 35.5 24.8C35.5 28.4 33.1 30.8 29.4 31.4L36 46H29.6L23.8 32H21.5V46H16ZM21.5 27.3H27.2C29.1 27.3 30.2 26.3 30.2 24.8C30.2 23.2 29.1 22.3 27.2 22.3H21.5V27.3Z" fill="#FFFFFF"/>
+              <!-- Tubular P Intertwined -->
+              <path d="M35 46V22H45.5C49.8 22 52.8 24.6 52.8 28.8C52.8 33 49.8 35.6 45.5 35.6H40.5V46H35ZM40.5 31.1H44.9C46.7 31.1 47.8 30.2 47.8 28.8C47.8 27.3 46.7 26.4 44.9 26.4H40.5V31.1Z" fill="#F36C21"/>
+              <!-- Pipe Elbow Connector -->
+              <path d="M12 49H52" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="12" cy="49" r="2.5" fill="#F36C21"/>
+              <circle cx="52" cy="49" r="2.5" fill="#F36C21"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display font-extrabold text-white text-base sm:text-lg tracking-tight">
+              RIO PARDO
+            </span>
+            <span class="block font-tech font-bold text-industrial text-xs sm:text-sm tracking-widest uppercase">
+              Tubulações e Serviços
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Tabs -->
+        <nav class="hidden xl:flex items-center gap-1" aria-label="Navegação Principal">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-house"></i> Início
+          </button>
+          <button data-nav="s1" onclick="navigateTo('s1')" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+            <span class="font-mono text-[10px] opacity-75">01</span> Manutenção
+          </button>
+          <button data-nav="s2" onclick="navigateTo('s2')" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+            <span class="font-mono text-[10px] opacity-75">02</span> Spools
+          </button>
+          <button data-nav="s3" onclick="navigateTo('s3')" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+            <span class="font-mono text-[10px] opacity-75">03</span> Soldagem & END
+          </button>
+          <button data-nav="s4" onclick="navigateTo('s4')" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+            <span class="font-mono text-[10px] opacity-75">04</span> Paradas (PG)
+          </button>
+          <button data-nav="s5" onclick="navigateTo('s5')" class="nav-tab px-3 py-2 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+            <span class="font-mono text-[10px] opacity-75">05</span> Testes & Data Book
+          </button>
+        </nav>
+
+        <!-- Action CTA + Mobile Drawer Trigger -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="scrollToActiveQuote()" class="hidden sm:inline-flex items-center gap-2 bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-xs px-4 py-2.5 rounded-xl shadow-md shadow-industrial/25 transition transform hover:-translate-y-0.5">
+            <i class="fa-solid fa-file-signature"></i>
+            Solicitar Cotação
+          </button>
+          <button id="mobileMenuBtn" onclick="toggleMobileDrawer()" class="xl:hidden p-2.5 rounded-xl bg-petrol-dark border border-white/15 text-white hover:border-industrial transition" aria-label="Abrir Menu">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Sub-bar for Tablet/Laptop Screens (md to lg) -->
+    <div class="hidden md:flex xl:hidden bg-petrol-dark/90 border-t border-white/10 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-4 py-1.5 flex items-center gap-1.5 whitespace-nowrap">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition">Início</button>
+        <button data-nav="s1" onclick="navigateTo('s1')" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition">Serviço 01: Manutenção</button>
+        <button data-nav="s2" onclick="navigateTo('s2')" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition">Serviço 02: Spools</button>
+        <button data-nav="s3" onclick="navigateTo('s3')" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition">Serviço 03: Soldagem & Inspeção</button>
+        <button data-nav="s4" onclick="navigateTo('s4')" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition">Serviço 04: Paradas (PG)</button>
+        <button data-nav="s5" onclick="navigateTo('s5')" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition">Serviço 05: Testes & Data Book</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE NAVIGATION DRAWER                                              -->
+  <!-- ===================================================================== -->
+  <div id="mobileDrawerBackdrop" onclick="toggleMobileDrawer()" class="fixed inset-0 bg-petrol-950/80 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="mobileDrawer" class="fixed top-0 right-0 h-full w-80 max-w-[88vw] bg-petrol-dark text-white z-50 transform translate-x-full transition-transform duration-300 ease-out border-l border-white/15 flex flex-col justify-between shadow-2xl">
+    <div class="p-5 overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-industrial"></span>
+          <span class="font-display font-bold text-sm tracking-wide">PORTAL TÉCNICO RP</span>
+        </div>
+        <button onclick="toggleMobileDrawer()" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mt-5 mb-2">Navegação Institucional</p>
+      <div class="space-y-1.5">
+        <button data-nav="home" onclick="navigateTo('home'); toggleMobileDrawer();" class="nav-tab w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 transition">
+          <i class="fa-solid fa-house w-4 text-center"></i> Início (Institucional)
+        </button>
+        <button data-nav="s1" onclick="navigateTo('s1'); toggleMobileDrawer();" class="nav-tab w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 transition">
+          <span class="font-mono text-xs bg-white/10 px-1.5 py-0.5 rounded">01</span> Manutenção Preventiva e Corretiva
+        </button>
+        <button data-nav="s2" onclick="navigateTo('s2'); toggleMobileDrawer();" class="nav-tab w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 transition">
+          <span class="font-mono text-xs bg-white/10 px-1.5 py-0.5 rounded">02</span> Fabricação e Montagem de Spools
+        </button>
+        <button data-nav="s3" onclick="navigateTo('s3'); toggleMobileDrawer();" class="nav-tab w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 transition">
+          <span class="font-mono text-xs bg-white/10 px-1.5 py-0.5 rounded">03</span> Soldagem Qualificada & Inspeção
+        </button>
+        <button data-nav="s4" onclick="navigateTo('s4'); toggleMobileDrawer();" class="nav-tab w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 transition">
+          <span class="font-mono text-xs bg-white/10 px-1.5 py-0.5 rounded">04</span> Paradas Programadas (PG)
+        </button>
+        <button data-nav="s5" onclick="navigateTo('s5'); toggleMobileDrawer();" class="nav-tab w-full text-left px-3.5 py-3 rounded-xl text-sm font-semibold flex items-center gap-3 transition">
+          <span class="font-mono text-xs bg-white/10 px-1.5 py-0.5 rounded">05</span> Testes & Data Book NR-13
+        </button>
+      </div>
+    </div>
+
+    <div class="p-5 border-t border-white/10 bg-petrol-950/60">
+      <button onclick="scrollToActiveQuote(); toggleMobileDrawer();" class="w-full py-3 rounded-xl bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition">
+        <i class="fa-solid fa-paper-plane"></i> Solicitar Cotação Rápida
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN MULTI-VIEW CONTAINER                                             -->
+  <!-- ===================================================================== -->
+  <main id="appContainer">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 0: PÁGINA INICIAL (INSTITUCIONAL)                              -->
+    <!-- =================================================================== -->
+    <section id="view-home" class="page-view active">
+      <!-- Hero Section -->
+      <div class="bg-blueprint text-white relative overflow-hidden border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+          <div class="grid lg:grid-cols-12 gap-10 items-center">
+            <!-- Left Content -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-electric/30 text-electric text-xs font-semibold">
+                <i class="fa-solid fa-industry text-industrial"></i>
+                Ribas do Rio Pardo – Mato Grosso do Sul (MS)
+              </div>
+
+              <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] leading-[1.1] tracking-tight">
+                RIO PARDO <span class="text-industrial">TUBULAÇÕES</span> E SERVIÇOS
+              </h1>
+
+              <p class="font-tech text-xl sm:text-2xl text-electric font-bold tracking-wide">
+                “Precisão e segurança em cada conexão.”
+              </p>
+
+              <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                Especialista em engenharia de campo, pré-fabricação de spools, soldagem industrial qualificada, paradas programadas (PG) e comissionamento com Data Book rastreável — com base estratégica dedicada ao polo industrial e de celulose de Ribas do Rio Pardo (suporte operacional Suzano e cadeia produtiva).
+              </p>
+
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="navigateTo('home', 'contato')" class="px-6 py-3.5 rounded-xl bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-sm shadow-lg shadow-industrial/30 transition flex items-center gap-2">
+                  <i class="fa-solid fa-bolt"></i> Solicitar Mobilização / Cotação
+                </button>
+                <button onclick="navigateTo('home', 'servicos')" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-display font-bold text-sm transition flex items-center gap-2">
+                  <i class="fa-solid fa-layer-group text-electric"></i> Explorar 5 Especialidades
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column: Isometric SVG + Operational Capacity Card -->
+            <div class="lg:col-span-5 space-y-4">
+              <!-- Isometric Industrial Piping SVG -->
+              <div class="rounded-2xl bg-petrol-dark/90 border border-white/15 p-4 shadow-2xl relative overflow-hidden">
+                <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2">
+                  <span>ISO-RP-2026 // REDE DE PROCESSO & VAPOR</span>
+                  <span class="text-emerald flex items-center gap-1"><i class="fa-solid fa-circle text-[7px]"></i> ONLINE</span>
+                </div>
+                <svg viewBox="0 0 420 210" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Isometric Grid Lines -->
+                  <path d="M30 160 L210 65 L390 160 L210 205 Z" fill="#0F344C" fill-opacity="0.45" stroke="#0EA5E9" stroke-opacity="0.3"/>
+                  <!-- Main Steam Header Pipe -->
+                  <path d="M55 130 L175 68 L285 125 L365 82" stroke="#94A3B8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M55 130 L175 68 L285 125 L365 82" stroke="#E2E8F0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Secondary Process Loop -->
+                  <path d="M125 162 L215 115 L315 168" stroke="#F36C21" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M125 162 L215 115 L315 168" stroke="#FF8A47" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Flanges & Valves -->
+                  <ellipse cx="175" cy="68" rx="9" ry="13" transform="rotate(-25 175 68)" fill="#0F344C" stroke="#F36C21" stroke-width="3"/>
+                  <ellipse cx="285" cy="125" rx="9" ry="13" transform="rotate(-25 285 125)" fill="#0F344C" stroke="#0EA5E9" stroke-width="3"/>
+                  <!-- Control Valve Assembly -->
+                  <circle cx="215" cy="115" r="12" fill="#081E2E" stroke="#10B981" stroke-width="3"/>
+                  <path d="M215 103 V85 M203 85 H227" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+                  <!-- Labels -->
+                  <rect x="148" y="34" width="66" height="20" rx="5" fill="#081E2E" stroke="#F36C21"/>
+                  <text x="181" y="47" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono" font-size="9" font-weight="bold">ASME B16.5</text>
+                  <rect x="260" y="142" width="76" height="20" rx="5" fill="#081E2E" stroke="#10B981"/>
+                  <text x="298" y="155" text-anchor="middle" fill="#10B981" font-family="JetBrains Mono" font-size="9" font-weight="bold">100% IVS/END</text>
+                </svg>
+              </div>
+
+              <!-- Operational Capacity Card -->
+              <div class="rounded-2xl bg-petrol border border-white/15 p-5 shadow-xl">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-tech uppercase tracking-wider text-xs font-bold text-industrial">Capacidade Operacional</span>
+                  <span class="font-mono text-[11px] text-slate-300">Base Ribas – MS</span>
+                </div>
+                <div class="grid grid-cols-3 gap-3 text-center">
+                  <div class="p-3 rounded-xl bg-petrol-dark/80 border border-white/10">
+                    <div class="font-display font-extrabold text-xl sm:text-2xl text-white">24h</div>
+                    <div class="text-[11px] text-slate-300 leading-tight mt-1">Turnos ininterruptos</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-petrol-dark/80 border border-white/10">
+                    <div class="font-display font-extrabold text-xl sm:text-2xl text-emerald">100%</div>
+                    <div class="text-[11px] text-slate-300 leading-tight mt-1">IVS e NRs</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-petrol-dark/80 border border-white/10">
+                    <div class="font-display font-extrabold text-sm sm:text-base text-electric pt-1">ASME IX</div>
+                    <div class="text-[11px] text-slate-300 leading-tight mt-1">AWS & NR-13</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quem Somos -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-6 space-y-4">
+            <span class="inline-block font-mono text-xs font-bold uppercase tracking-wider text-industrial bg-industrial/10 px-3 py-1 rounded-full">
+              Quem Somos
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-petrol">
+              Engenharia de Tubulações com Presença Local e Padrão Classe Mundial
+            </h2>
+            <p class="text-slate-600 leading-relaxed">
+              A <strong>Rio Pardo Tubulações e Serviços</strong> nasceu para atender às demandas de alta criticidade operacional do polo industrial de <strong>Ribas do Rio Pardo – MS</strong>, um dos maiores vetores de investimento em celulose, energia e infraestrutura do Brasil.
+            </p>
+            <p class="text-slate-600 leading-relaxed">
+              Atuamos com equipes multidisciplinares altamente qualificadas — encanadores industriais, caldeireiros, soldadores homologados, inspetores de solda e técnicos de segurança — entregando desde intervenções emergenciais em linhas vivas até grandes pacotes de pré-fabricação, paradas gerais (PG) e comissionamento com Data Book auditável.
+            </p>
+          </div>
+
+          <!-- 3 Highlight Cards -->
+          <div class="lg:col-span-6 grid sm:grid-cols-3 lg:grid-cols-1 gap-4">
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-petrol transition flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-petrol text-white flex items-center justify-center shrink-0 text-lg">
+                <i class="fa-solid fa-warehouse"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-petrol text-base">Base Local em Ribas do Rio Pardo</h3>
+                <p class="text-sm text-slate-600 mt-1">Estrutura própria com oficina de pré-fabricação, ferramentaria calibrada e logística ágil no coração do município.</p>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-industrial transition flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-industrial text-white flex items-center justify-center shrink-0 text-lg">
+                <i class="fa-solid fa-tree-city"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-petrol text-base">Foco no Polo de Celulose (Suzano)</h3>
+                <p class="text-sm text-slate-600 mt-1">Domínio pleno dos padrões de SSMA, qualidade documental e exigências técnicas das plantas de celulose, utilidades e energia.</p>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-electric transition flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-electric text-white flex items-center justify-center shrink-0 text-lg">
+                <i class="fa-solid fa-stopwatch-20"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-petrol text-base">Resposta Rápida e Paradas PGs</h3>
+                <p class="text-sm text-slate-600 mt-1">Mobilização escalonada 24/7 para atendimento corretivo crítico, tie-ins planejados e frentes simultâneas em Paradas Gerais.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diretrizes Estratégicas (Missão, Visão 2030 e 5 Valores) -->
+      <div class="bg-petrol-dark text-white py-16 border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="font-mono text-xs font-bold uppercase tracking-widest text-industrial">Diretrizes Estratégicas</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl mt-2">Cultura Técnica Orientada a Zero Acidentes e Confiabilidade</h2>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6 mb-8">
+            <div class="p-6 sm:p-8 rounded-2xl bg-petrol border border-white/15">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-10 h-10 rounded-xl bg-industrial/20 text-industrial flex items-center justify-center"><i class="fa-solid fa-bullseye"></i></span>
+                <h3 class="font-display font-bold text-xl">Missão</h3>
+              </div>
+              <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                Executar serviços de fabricação, montagem, manutenção e comissionamento de tubulações industriais com excelência técnica, absoluta integridade física das pessoas e total conformidade normativa, assegurando a continuidade operacional de nossos clientes.
+              </p>
+            </div>
+
+            <div class="p-6 sm:p-8 rounded-2xl bg-petrol border border-white/15">
+              <div class="flex items-center gap-3 mb-3">
+                <span class="w-10 h-10 rounded-xl bg-electric/20 text-electric flex items-center justify-center"><i class="fa-solid fa-eye"></i></span>
+                <h3 class="font-display font-bold text-xl">Visão (2030)</h3>
+              </div>
+              <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                Ser reconhecida até 2030 como a principal referência regional em engenharia de tubulações e suporte a paradas industriais no Mato Grosso do Sul, destacando-se pela inovação em pré-fabricação, rastreabilidade digital e índice zero acidentes.
+              </p>
+            </div>
+          </div>
+
+          <!-- 5 Valores -->
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-emerald transition">
+              <div class="font-mono text-xs text-emerald font-bold mb-1">VALOR 01</div>
+              <h4 class="font-display font-bold text-base mb-2">1. Segurança em Primeiro Lugar</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">Nenhuma tarefa é tão urgente que não possa ser executada com APR, LOTO e proteção coletiva integral.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-electric transition">
+              <div class="font-mono text-xs text-electric font-bold mb-1">VALOR 02</div>
+              <h4 class="font-display font-bold text-base mb-2">2. Rigor Técnico e Qualidade</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">Rastreabilidade total de materiais, soldas qualificadas ASME/AWS e inspeção 100% documentada.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-industrial transition">
+              <div class="font-mono text-xs text-industrial font-bold mb-1">VALOR 03</div>
+              <h4 class="font-display font-bold text-base mb-2">3. Compromisso com a Continuidade</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">Agilidade operacional e planejamento de caminho crítico para maximizar a disponibilidade das plantas.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-emerald transition">
+              <div class="font-mono text-xs text-emerald font-bold mb-1">VALOR 04</div>
+              <h4 class="font-display font-bold text-base mb-2">4. Valorização Local e Sustentabilidade</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">Capacitação de profissionais de Ribas do Rio Pardo e gestão responsável de resíduos industriais.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-electric transition">
+              <div class="font-mono text-xs text-electric font-bold mb-1">VALOR 05</div>
+              <h4 class="font-display font-bold text-base mb-2">5. Ética e Transparência</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">Relacionamento íntegro, medições claras e conformidade rigorosa com leis trabalhistas e ambientais.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nossos Serviços (Interactive Mode Switcher: Navegação por Serviço vs Exibir Todos 5) -->
+      <div id="home-servicos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-industrial bg-industrial/10 px-3 py-1 rounded-full">
+              Portfólio Especializado
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-petrol mt-2">
+              Nossos Serviços Industriais
+            </h2>
+          </div>
+
+          <!-- Toggle Mode Buttons -->
+          <div class="inline-flex p-1 rounded-xl bg-slate-200/80 border border-slate-300 self-start">
+            <button id="btnHomeModeTabs" onclick="setHomeServicesMode('tabs')" class="px-4 py-2 rounded-lg text-xs font-bold bg-petrol text-white shadow transition">
+              Navegação por Serviço
+            </button>
+            <button id="btnHomeModeAll" onclick="setHomeServicesMode('all')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-petrol transition">
+              Exibir Todos (5)
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode A: Tabbed Selector -->
+        <div id="homeServicesTabsContainer">
+          <div class="flex flex-wrap gap-2 mb-6" id="homeServiceTabButtons"></div>
+          <div id="homeServiceActiveCard" class="rounded-2xl bg-white border border-slate-200 shadow-lg p-6 sm:p-8"></div>
+        </div>
+
+        <!-- Mode B: Grid All 5 Services -->
+        <div id="homeServicesAllContainer" class="hidden grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+
+      <!-- Segmentos Atendidos & Segurança Operacional -->
+      <div class="bg-blueprint-light border-y border-slate-200 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div class="text-center max-w-3xl mx-auto">
+            <span class="font-mono text-xs font-bold uppercase tracking-wider text-petrol bg-petrol/10 px-3 py-1 rounded-full">
+              Conformidade & SSMA
+            </span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-petrol mt-2">
+              Segmentos Atendidos & Segurança Operacional
+            </h2>
+          </div>
+
+          <!-- Responsive Table -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <table class="w-full text-left border-collapse min-w-[680px]">
+              <thead>
+                <tr class="bg-petrol text-white text-xs font-mono uppercase">
+                  <th class="p-4">Eixo Operacional</th>
+                  <th class="p-4">Escopo & Sistemas Atendidos</th>
+                  <th class="p-4">Normas & Controles Críticos</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm">
+                <tr class="hover:bg-slate-50">
+                  <td class="p-4 font-display font-bold text-petrol">Utilidades Industriais</td>
+                  <td class="p-4 text-slate-600">Vapor de alta/média/baixa pressão, condensado, ar comprimido instrumentação/serviço, água de resfriamento, água desmineralizada e combate a incêndio.</td>
+                  <td class="p-4 font-mono text-xs text-petrol-light">NR-13 • ASME B31.1 • NFPA</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-4 font-display font-bold text-petrol">Fluidos de Processo</td>
+                  <td class="p-4 text-slate-600">Massa celulósica, licor negro/branco/verde, soda cáustica, ácido sulfúrico, dióxido de cloro, condensados contaminados e gases não condensáveis (GNC).</td>
+                  <td class="p-4 font-mono text-xs text-petrol-light">ASME B31.3 • Aços Inox 304L/316L/Duplex</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-4 font-display font-bold text-petrol">Qualificações em SSMA</td>
+                  <td class="p-4 text-slate-600">Equipes 100% integradas com ASO específico, passaporte de segurança, treinamentos periódicos e supervisão dedicada em campo.</td>
+                  <td class="p-4 font-mono text-xs text-emerald font-semibold">NR-06, 10, 11, 12, 18, 33, 34, 35</td>
+                </tr>
+                <tr class="hover:bg-slate-50">
+                  <td class="p-4 font-display font-bold text-petrol">Controle de Riscos</td>
+                  <td class="p-4 text-slate-600">Bloqueio e etiquetagem de energias perigosas, monitoramento de atmosferas em espaços confinados, proteção contra quedas e isolamento de área.</td>
+                  <td class="p-4 font-mono text-xs text-industrial font-semibold">DDS • APR • PT • LOTO</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- NRs Badges + DDS, APR, PT, LOTO Cards -->
+          <div class="grid lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5 p-6 rounded-2xl bg-petrol text-white shadow-md">
+              <h3 class="font-display font-bold text-base mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-emerald"></i>
+                Normas Regulamentadoras Atendidas
+              </h3>
+              <div class="flex flex-wrap gap-2 font-mono text-xs">
+                <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">NR-06 (EPI)</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">NR-10 (Elétrica)</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">NR-11 (Içamento)</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">NR-12 (Máquinas)</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">NR-18 (Obras)</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">NR-33 (Espaço Confinado)</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">NR-34 (Trabalho a Quente)</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15">NR-35 (Altura)</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm text-center">
+                <div class="w-10 h-10 mx-auto rounded-xl bg-electric/10 text-electric flex items-center justify-center font-mono font-bold text-sm mb-2">DDS</div>
+                <div class="font-display font-bold text-petrol text-xs">Diálogo Diário de Segurança</div>
+                <p class="text-[11px] text-slate-500 mt-1">Alinhamento preventivo antes de cada turno.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm text-center">
+                <div class="w-10 h-10 mx-auto rounded-xl bg-industrial/10 text-industrial flex items-center justify-center font-mono font-bold text-sm mb-2">APR</div>
+                <div class="font-display font-bold text-petrol text-xs">Análise Preliminar de Risco</div>
+                <p class="text-[11px] text-slate-500 mt-1">Mapeamento rigoroso de perigos e barreiras.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm text-center">
+                <div class="w-10 h-10 mx-auto rounded-xl bg-petrol/10 text-petrol flex items-center justify-center font-mono font-bold text-sm mb-2">PT</div>
+                <div class="font-display font-bold text-petrol text-xs">Permissão de Trabalho</div>
+                <p class="text-[11px] text-slate-500 mt-1">Liberação formal auditada pela operação.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm text-center">
+                <div class="w-10 h-10 mx-auto rounded-xl bg-emerald/10 text-emerald flex items-center justify-center font-mono font-bold text-sm mb-2">LOTO</div>
+                <div class="font-display font-bold text-petrol text-xs">Bloqueio & Etiquetagem</div>
+                <p class="text-[11px] text-slate-500 mt-1">Energia zero garantida com cadeado individual.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contato / Mobilização Rápida -->
+      <div id="home-contato" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="rounded-3xl bg-petrol-dark text-white overflow-hidden shadow-2xl border border-white/10 grid lg:grid-cols-12">
+          <div class="lg:col-span-5 p-8 sm:p-10 bg-blueprint flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+            <div class="space-y-4">
+              <span class="inline-block font-mono text-xs text-industrial font-bold uppercase tracking-wider">Mobilização & Orçamentos</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Pronto para Mobilizar em Ribas do Rio Pardo</h2>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Envie sua demanda técnica, isométricos ou escopo de manutenção. Nossa equipe de engenharia retorna com plano de ataque, histograma e proposta técnico-comercial.
+              </p>
+            </div>
+            <div class="space-y-3 pt-8 text-sm">
+              <div class="flex items-center gap-3 text-slate-200">
+                <i class="fa-solid fa-location-dot text-industrial w-5"></i>
+                <span>Distrito Industrial – Ribas do Rio Pardo, MS</span>
+              </div>
+              <div class="flex items-center gap-3 text-slate-200">
+                <i class="fa-solid fa-phone-volume text-electric w-5"></i>
+                <span>Plantão Engenharia 24h: (67) 3238-0000</span>
+              </div>
+              <div class="flex items-center gap-3 text-slate-200">
+                <i class="fa-solid fa-envelope text-emerald w-5"></i>
+                <span>engenharia@riopardotubulacoes.com.br</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 p-8 sm:p-10">
+            <form onsubmit="handleFormSubmit(event, 'homeFormFeedback', 'Solicitação Institucional & Mobilização')" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Nome / Engenheiro Responsável *</label>
+                  <input type="text" required placeholder="Ex: Eng. Carlos Mendes" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm focus:border-industrial focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Empresa / Planta *</label>
+                  <input type="text" required placeholder="Ex: Unidade Celulose Ribas" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm focus:border-industrial focus:outline-none" />
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">E-mail Corporativo *</label>
+                  <input type="email" required placeholder="nome@empresa.com.br" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm focus:border-industrial focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1">Especialidade Principal</label>
+                  <select class="w-full px-4 py-2.5 rounded-xl bg-petrol border border-white/15 text-white text-sm focus:border-industrial focus:outline-none">
+                    <option>Serviço 01: Manutenção Preventiva / Corretiva</option>
+                    <option>Serviço 02: Fabricação e Montagem de Spools</option>
+                    <option>Serviço 03: Soldagem Qualificada & Inspeção END</option>
+                    <option>Serviço 04: Paradas Programadas (PG)</option>
+                    <option>Serviço 05: Testes Hidrostáticos & Data Book</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1">Escopo Resumido / Prazo Desejado *</label>
+                <textarea rows="3" required placeholder="Descreva linhas, diâmetros, fluidos ou janela de atendimento..." class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm focus:border-industrial focus:outline-none"></textarea>
+              </div>
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i> Enviar Solicitação Técnica
+              </button>
+              <div id="homeFormFeedback" class="hidden"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: SERVIÇO 01 - MANUTENÇÃO PREVENTIVA E CORRETIVA              -->
+    <!-- =================================================================== -->
+    <section id="view-s1" class="page-view">
+      <!-- Dedicated Hero -->
+      <div class="bg-blueprint text-white py-14 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <button onclick="navigateTo('home')" class="text-xs text-slate-400 hover:text-white transition"><i class="fa-solid fa-arrow-left mr-1"></i> Início</button>
+            <span class="text-slate-600">/</span>
+            <span class="font-mono text-xs text-industrial font-bold">SERVIÇO 01</span>
+          </div>
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-4">
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-emerald/15 border border-emerald/30 text-emerald text-xs font-semibold">
+                  <i class="fa-solid fa-clock mr-1"></i> Atendimento Híbrido 24/7
+                </span>
+                <span class="px-3 py-1 rounded-full bg-electric/15 border border-electric/30 text-electric text-xs font-semibold">
+                  <i class="fa-solid fa-certificate mr-1"></i> Conformidade NR-13 & ASME B16.5
+                </span>
+                <span class="px-3 py-1 rounded-full bg-industrial/15 border border-industrial/30 text-industrial text-xs font-semibold">
+                  <i class="fa-solid fa-industry mr-1"></i> Foco Polo de Celulose
+                </span>
+              </div>
+              <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight">
+                Manutenção Preventiva e Corretiva de Tubulações Industriais
+              </h1>
+              <p class="text-slate-300 text-base sm:text-lg max-w-3xl">
+                Preservação da integridade mecânica, eliminação de vazamentos críticos e intervenção rápida em redes de vapor, condensado, água, licor e produtos químicos sem comprometer a campanha operacional.
+              </p>
+            </div>
+            <div class="lg:col-span-4">
+              <div class="p-6 rounded-2xl bg-petrol border border-white/15 space-y-3">
+                <div class="font-mono text-xs text-industrial uppercase font-bold">Prontidão Operacional</div>
+                <div class="text-2xl font-display font-extrabold">Resposta Imediata em Campo</div>
+                <p class="text-xs text-slate-300">Equipes volantes equipadas com torquímetros hidráulicos calibrados, máquinas de solda inversoras e ferramental antichama.</p>
+                <button onclick="scrollToActiveQuote()" class="w-full py-3 rounded-xl bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-xs transition">
+                  Acionar Equipe de Manutenção
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visão Geral + Comparador Interativo (Preventiva vs Corretiva) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-md p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+            <div>
+              <span class="font-mono text-xs text-industrial font-bold uppercase">Comparador Técnico</span>
+              <h2 class="font-display font-extrabold text-2xl text-petrol">Preventiva Programada vs. Corretiva Emergencial</h2>
+            </div>
+            <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200">
+              <button id="s1CompPrev" onclick="setS1Comparator('prev')" class="px-4 py-2 rounded-lg text-xs font-bold bg-petrol text-white shadow transition">
+                Manutenção Preventiva
+              </button>
+              <button id="s1CompCorr" onclick="setS1Comparator('corr')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-petrol transition">
+                Manutenção Corretiva
+              </button>
+            </div>
+          </div>
+          <div id="s1ComparatorContent" class="pt-6"></div>
+        </div>
+
+        <!-- Escopo Técnico Detalhado com Abas -->
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs text-electric font-bold uppercase">Escopo Técnico Detalhado</span>
+              <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-petrol">Frentes de Atuação em Integridade de Linhas</h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setS1ScopeTab('prev')" id="s1TabPrev" class="px-4 py-2 rounded-xl text-xs font-bold bg-petrol text-white transition">A. Preventiva (5 Pilares)</button>
+              <button onclick="setS1ScopeTab('corr')" id="s1TabCorr" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">B. Corretiva (4 Pilares)</button>
+              <button onclick="setS1ScopeTab('all')" id="s1TabAll" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition">Ver Tudo</button>
+            </div>
+          </div>
+          <div id="s1ScopeGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <!-- Materiais e Fluidos Atendidos com Filtro Interativo -->
+        <div class="rounded-2xl bg-petrol-dark text-white p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs text-industrial font-bold uppercase">Compatibilidade Metalúrgica</span>
+              <h2 class="font-display font-extrabold text-2xl">Materiais e Fluidos Atendidos</h2>
+            </div>
+            <div class="flex flex-wrap gap-2" id="s1FilterButtons">
+              <button onclick="filterS1Materials('all')" data-s1filter="all" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-industrial text-white">Todas</button>
+              <button onclick="filterS1Materials('materiais')" data-s1filter="materiais" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20">Materiais</button>
+              <button onclick="filterS1Materials('utilidades')" data-s1filter="utilidades" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20">Utilidades</button>
+              <button onclick="filterS1Materials('quimica')" data-s1filter="quimica" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20">Processo & Química</button>
+            </div>
+          </div>
+          <div id="s1MaterialsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- Metodologia de Execução e SSMA (4 Etapas) -->
+        <div class="space-y-6">
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-petrol">Metodologia de Execução e SSMA</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <span class="font-mono text-xs font-bold text-electric">ETAPA 01</span>
+              <h3 class="font-display font-bold text-petrol text-lg mt-1">Levantamento</h3>
+              <p class="text-sm text-slate-600 mt-2">Inspeção de campo, medição de espessura por ultrassom, definição de juntas de bloqueio e lista de materiais.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <span class="font-mono text-xs font-bold text-emerald">ETAPA 02</span>
+              <h3 class="font-display font-bold text-petrol text-lg mt-1">Liberação Segura (DDS / APR / LOTO / PT)</h3>
+              <p class="text-sm text-slate-600 mt-2">Despressurização, drenagem, raqueteamento físico, bloqueio LOTO individual e emissão de PT.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <span class="font-mono text-xs font-bold text-industrial">ETAPA 03</span>
+              <h3 class="font-display font-bold text-petrol text-lg mt-1">Execução Técnica</h3>
+              <p class="text-sm text-slate-600 mt-2">Substituição de trechos, soldagem qualificada, troca de juntas espirometálicas e torqueamento cruzado ASME B16.5.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <span class="font-mono text-xs font-bold text-petrol">ETAPA 04</span>
+              <h3 class="font-display font-bold text-petrol text-lg mt-1">Inspeção e Liberação</h3>
+              <p class="text-sm text-slate-600 mt-2">IVS 100%, ensaios não destrutivos (LP/US), teste de estanqueidade e entrega formal da linha à operação.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Principais Benefícios -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-slate-100 border border-slate-200">
+          <h3 class="font-display font-extrabold text-xl text-petrol mb-4">5 Principais Benefícios para a Planta</h3>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 text-sm">
+            <div class="p-4 rounded-xl bg-white border border-slate-200 font-medium text-slate-700"><i class="fa-solid fa-check-circle text-emerald mr-1.5"></i> Redução drástica de paradas não programadas</div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 font-medium text-slate-700"><i class="fa-solid fa-check-circle text-emerald mr-1.5"></i> Eliminação de perdas energéticas em vapor/ar</div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 font-medium text-slate-700"><i class="fa-solid fa-check-circle text-emerald mr-1.5"></i> Conformidade legal integral com NR-13</div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 font-medium text-slate-700"><i class="fa-solid fa-check-circle text-emerald mr-1.5"></i> Rastreabilidade de juntas e torques aplicados</div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 font-medium text-slate-700"><i class="fa-solid fa-check-circle text-emerald mr-1.5"></i> Mobilização local rápida em Ribas do Rio Pardo</div>
+          </div>
+        </div>
+
+        <!-- Formulário Interativo Serviço 01 -->
+        <div id="quote-s1" class="rounded-2xl bg-petrol text-white p-6 sm:p-8 shadow-xl">
+          <h3 class="font-display font-extrabold text-2xl mb-2">Solicitar Atendimento – Manutenção Industrial</h3>
+          <p class="text-sm text-slate-300 mb-6">Selecione a modalidade de atendimento para direcionamento imediato à equipe de campo.</p>
+          <form onsubmit="handleFormSubmit(event, 's1FormFeedback', 'Serviço 01: Manutenção Industrial')" class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Modalidade de Atendimento *</label>
+              <select class="w-full px-4 py-2.5 rounded-xl bg-petrol-dark border border-white/15 text-white text-sm">
+                <option>Preventiva Programada (Inspeção / Torque / Válvulas)</option>
+                <option>Corretiva Emergencial 24/7 (Vazamento / Substituição)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Fluido & Classe de Pressão *</label>
+              <input type="text" required placeholder="Ex: Vapor 15 bar / Classe 300#" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Contato / Telefone *</label>
+              <input type="text" required placeholder="Nome e WhatsApp Corporativo" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Área / Tag da Linha</label>
+              <input type="text" placeholder="Ex: Caldeira de Recuperação / Linha VA-04" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" class="px-6 py-3 rounded-xl bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-sm transition">
+                Registrar Chamado Técnico
+              </button>
+              <div id="s1FormFeedback" class="hidden mt-3"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: SERVIÇO 02 - FABRICAÇÃO E MONTAGEM DE SPOOLS                -->
+    <!-- =================================================================== -->
+    <section id="view-s2" class="page-view">
+      <!-- Hero with Isometric Interactive SVG -->
+      <div class="bg-blueprint text-white py-14 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center gap-2 mb-4">
+            <button onclick="navigateTo('home')" class="text-xs text-slate-400 hover:text-white"><i class="fa-solid fa-arrow-left mr-1"></i> Início</button>
+            <span class="text-slate-600">/</span>
+            <span class="font-mono text-xs text-industrial font-bold">SERVIÇO 02</span>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-industrial/20 border border-industrial text-industrial-light text-xs font-bold">
+                <i class="fa-solid fa-gauge-high"></i>
+                Até 80% das soldas concluídas previamente em oficina
+              </div>
+              <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight">
+                Fabricação e Montagem de Spools Industriais
+              </h1>
+              <p class="text-slate-300 text-base leading-relaxed">
+                Pré-fabricação em ambiente controlado com gabaritos de precisão, controle dimensional rigoroso e rastreabilidade unitária por código/Tag, reduzindo drasticamente o tempo de montagem em campo e interfaces de risco na planta.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="scrollToActiveQuote()" class="px-6 py-3 rounded-xl bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-sm transition">
+                  Cotar Pacote de Spools
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Isometric Diagram (Spool-RP-02) -->
+            <div class="lg:col-span-6">
+              <div class="rounded-2xl bg-petrol-dark border border-white/15 p-5 shadow-2xl">
+                <div class="flex items-center justify-between text-xs font-mono mb-3">
+                  <span class="text-electric font-bold">DIAGRAMA ISOMÉTRICO INTERATIVO: SPOOL-RP-02</span>
+                  <span class="text-slate-400">Clique nos pontos 1 a 4</span>
+                </div>
+
+                <svg viewBox="0 0 460 230" class="w-full h-auto bg-petrol-950/70 rounded-xl border border-white/10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Isometric Construction Lines -->
+                  <path d="M55 170 L175 110 L290 165 L395 112" stroke="#64748B" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M55 170 L175 110 L290 165 L395 112" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Branch Connection -->
+                  <path d="M232 137 L232 62" stroke="#64748B" stroke-width="14" stroke-linecap="round"/>
+                  <path d="M232 137 L232 62" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+
+                  <!-- Point 1: Flange WN/SO/BL/LJ -->
+                  <g class="cursor-pointer" onclick="selectSpoolHotspot(1)">
+                    <ellipse cx="55" cy="170" rx="10" ry="15" transform="rotate(-25 55 170)" fill="#0F344C" stroke="#F36C21" stroke-width="3.5"/>
+                    <circle cx="55" cy="170" r="14" stroke="#F36C21" stroke-width="2" class="hotspot-ring"/>
+                    <circle cx="55" cy="142" r="11" fill="#F36C21"/>
+                    <text x="55" y="146" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-size="11" font-weight="bold">1</text>
+                  </g>
+
+                  <!-- Point 2: Shop Weld -->
+                  <g class="cursor-pointer" onclick="selectSpoolHotspot(2)">
+                    <circle cx="175" cy="110" r="9" fill="#0EA5E9" stroke="#FFF" stroke-width="2"/>
+                    <circle cx="175" cy="110" r="14" stroke="#0EA5E9" stroke-width="2" class="hotspot-ring"/>
+                    <circle cx="175" cy="82" r="11" fill="#0EA5E9"/>
+                    <text x="175" y="86" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-size="11" font-weight="bold">2</text>
+                  </g>
+
+                  <!-- Point 3: Elbow & Traceability Tag SP-02A -->
+                  <g class="cursor-pointer" onclick="selectSpoolHotspot(3)">
+                    <circle cx="290" cy="165" r="9" fill="#10B981" stroke="#FFF" stroke-width="2"/>
+                    <circle cx="290" cy="165" r="14" stroke="#10B981" stroke-width="2" class="hotspot-ring"/>
+                    <circle cx="290" cy="195" r="11" fill="#10B981"/>
+                    <text x="290" y="199" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-size="11" font-weight="bold">3</text>
+                  </g>
+
+                  <!-- Point 4: Mechanical Bevel & Field Tie-in -->
+                  <g class="cursor-pointer" onclick="selectSpoolHotspot(4)">
+                    <path d="M390 105 L402 112 L390 119" stroke="#FF6B00" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="395" cy="112" r="14" stroke="#FF6B00" stroke-width="2" class="hotspot-ring"/>
+                    <circle cx="395" cy="84" r="11" fill="#FF6B00"/>
+                    <text x="395" y="88" text-anchor="middle" fill="#FFF" font-family="JetBrains Mono" font-size="11" font-weight="bold">4</text>
+                  </g>
+                </svg>
+
+                <!-- Hotspot Detail Box -->
+                <div id="spoolHotspotDetail" class="mt-3 p-4 rounded-xl bg-petrol border border-white/15 text-sm"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visão Geral (3 Pilares) & Escopo Técnico -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-petrol text-white flex items-center justify-center mb-3"><i class="fa-solid fa-compass-drafting"></i></div>
+            <h3 class="font-display font-bold text-petrol text-lg">Detalhamento & Isométricos</h3>
+            <p class="text-sm text-slate-600 mt-2">Levantamento de campo (as-is), quebra de isométricos em spools transportáveis e emissão de planos de corte otimizados.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-industrial text-white flex items-center justify-center mb-3"><i class="fa-solid fa-industry"></i></div>
+            <h3 class="font-display font-bold text-petrol text-lg">Oficina Controlada (Shop)</h3>
+            <p class="text-sm text-slate-600 mt-2">Corte mecanizado, biselamento, ponteamento em gabarito, soldagem qualificada e ENDs antes da expedição à planta.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-emerald text-white flex items-center justify-center mb-3"><i class="fa-solid fa-truck-ramp-box"></i></div>
+            <h3 class="font-display font-bold text-petrol text-lg">Montagem & Tie-In Rápido</h3>
+            <p class="text-sm text-slate-600 mt-2">Logística sequenced-by-area, içamento seguro, alinhamento a laser e fechamento de juntas de campo (Field Welds).</p>
+          </div>
+        </div>
+
+        <!-- Escopo Técnico com Abas -->
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-petrol">Escopo Técnico: Oficina vs. Montagem em Campo</h2>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setS2ScopeTab('shop')" id="s2TabShop" class="px-4 py-2 rounded-xl text-xs font-bold bg-petrol text-white">A. Pré-fabricação em Oficina (5)</button>
+              <button onclick="setS2ScopeTab('field')" id="s2TabField" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700">B. Montagem em Campo (4)</button>
+              <button onclick="setS2ScopeTab('all')" id="s2TabAll" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700">Visão Completa</button>
+            </div>
+          </div>
+          <div id="s2ScopeGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Slider Interativo de Diâmetro Nominal (1/2" até > 36") e Classes ASME B16.5 -->
+        <div class="rounded-2xl bg-petrol-dark text-white p-6 sm:p-8 border border-white/10 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs text-electric font-bold uppercase">Dimensionamento & Especificação</span>
+              <h2 class="font-display font-extrabold text-2xl">Simulador de Diâmetro Nominal & Classes ASME B16.5</h2>
+            </div>
+            <div class="flex flex-wrap gap-2" id="s2MatFilter">
+              <button onclick="setS2MaterialFilter('all')" data-s2mat="all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-industrial text-white">Todos Materiais</button>
+              <button onclick="setS2MaterialFilter('carbono')" data-s2mat="carbono" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-200">Aço Carbono (A106/A53)</button>
+              <button onclick="setS2MaterialFilter('inox')" data-s2mat="inox" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-200">Aço Inox (304L/316L)</button>
+              <button onclick="setS2MaterialFilter('ligas')" data-s2mat="ligas" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-200">Duplex / Ligas</button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6 items-center bg-petrol p-5 rounded-2xl border border-white/10">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex items-center justify-between">
+                <label for="dnSlider" class="text-sm font-semibold text-slate-200">Selecione o Diâmetro Nominal (DN):</label>
+                <span id="dnValueDisplay" class="font-mono text-xl font-bold text-industrial">6" (DN 150)</span>
+              </div>
+              <input id="dnSlider" type="range" min="0" max="10" value="5" oninput="updateDnSimulator(this.value)" class="w-full rp-slider" />
+              <div class="flex justify-between text-[11px] font-mono text-slate-400">
+                <span>1/2"</span>
+                <span>2"</span>
+                <span>6"</span>
+                <span>12"</span>
+                <span>24"</span>
+                <span>> 36"</span>
+              </div>
+
+              <!-- Classes ASME B16.5 -->
+              <div class="pt-2">
+                <div class="text-xs font-semibold text-slate-300 mb-2">Classes de Pressão ASME B16.5 Atendidas:</div>
+                <div class="flex flex-wrap gap-2 font-mono text-xs" id="asmeClassBadges">
+                  <button type="button" onclick="selectAsmeClass('150#')" class="asme-cls-btn px-3 py-1.5 rounded-lg bg-electric text-white font-bold">150#</button>
+                  <button type="button" onclick="selectAsmeClass('300#')" class="asme-cls-btn px-3 py-1.5 rounded-lg bg-white/10 text-slate-200">300#</button>
+                  <button type="button" onclick="selectAsmeClass('600#')" class="asme-cls-btn px-3 py-1.5 rounded-lg bg-white/10 text-slate-200">600#</button>
+                  <button type="button" onclick="selectAsmeClass('900#')" class="asme-cls-btn px-3 py-1.5 rounded-lg bg-white/10 text-slate-200">900#</button>
+                  <button type="button" onclick="selectAsmeClass('1500#')" class="asme-cls-btn px-3 py-1.5 rounded-lg bg-white/10 text-slate-200">1500#</button>
+                  <button type="button" onclick="selectAsmeClass('2500#')" class="asme-cls-btn px-3 py-1.5 rounded-lg bg-white/10 text-slate-200">2500#</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 p-5 rounded-xl bg-petrol-dark border border-white/15 space-y-2" id="dnSpecOutput"></div>
+          </div>
+        </div>
+
+        <!-- Metodologia + 5 Benefícios -->
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 space-y-3">
+            <h3 class="font-display font-extrabold text-xl text-petrol">Metodologia & SSMA em Spools</h3>
+            <ul class="space-y-2.5 text-sm text-slate-600">
+              <li><strong class="text-petrol">1. Recebimento & Rastreabilidade:</strong> Conferência de certificados 3.1/3.2 e transferência de corrida antes do corte.</li>
+              <li><strong class="text-petrol">2. Corte & Biselamento Mecanizado:</strong> Eliminação de oxicorte manual irregular e garantia de ângulo ASME B16.25.</li>
+              <li><strong class="text-petrol">3. Controle Dimensional:</strong> Verificação de esquadro, furação de flanges (two-hole) e tolerâncias lineares.</li>
+              <li><strong class="text-petrol">4. Proteção & Expedição:</strong> Tampões plásticos nas extremidades, pintura industrial e plano de rigging para campo.</li>
+            </ul>
+          </div>
+          <div class="p-6 rounded-2xl bg-white border border-slate-200 space-y-3">
+            <h3 class="font-display font-extrabold text-xl text-petrol">5 Benefícios da Pré-Fabricação RP</h3>
+            <ul class="space-y-2.5 text-sm text-slate-600">
+              <li><i class="fa-solid fa-check text-emerald mr-2"></i> Redução de até 60% no prazo de montagem em área operacional</li>
+              <li><i class="fa-solid fa-check text-emerald mr-2"></i> Menor exposição de trabalhadores a trabalho a quente dentro da planta</li>
+              <li><i class="fa-solid fa-check text-emerald mr-2"></i> Índice de reparo de solda próximo a zero pelo ambiente controlado</li>
+              <li><i class="fa-solid fa-check text-emerald mr-2"></i> Entrega acompanhada de Mapa de Soldas e Data Book unitário</li>
+              <li><i class="fa-solid fa-check text-emerald mr-2"></i> Logística dedicada a partir de Ribas do Rio Pardo – MS</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Formulário Cotação de Spools -->
+        <div id="quote-s2" class="rounded-2xl bg-petrol text-white p-6 sm:p-8 shadow-xl">
+          <h3 class="font-display font-extrabold text-2xl mb-2">Solicitar Cotação de Spools Industriais</h3>
+          <form onsubmit="handleFormSubmit(event, 's2FormFeedback', 'Serviço 02: Fabricação e Montagem de Spools')" class="grid sm:grid-cols-3 gap-4 mt-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Escopo Desejado *</label>
+              <select class="w-full px-4 py-2.5 rounded-xl bg-petrol-dark border border-white/15 text-white text-sm">
+                <option>Turnkey (Oficina + Montagem em Campo)</option>
+                <option>Apenas Pré-fabricação em Oficina</option>
+                <option>Apenas Montagem & Tie-In em Campo</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Material Predominante *</label>
+              <input type="text" required placeholder="Ex: Aço Inox 316L / A106 Gr.B" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Volume Estimado (Polegadas-Diâm. ou Ton)</label>
+              <input type="text" required placeholder="Ex: 1.200 pol-diâm / 45 spools" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-300 mb-1">E-mail / Telefone para Envio de Isométricos *</label>
+              <input type="text" required placeholder="engenharia@suaempresa.com.br | (67) 99999-0000" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm" />
+            </div>
+            <div class="flex items-end">
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-sm transition">
+                Solicitar Proposta
+              </button>
+            </div>
+            <div id="s2FormFeedback" class="sm:col-span-3 hidden"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: SERVIÇO 03 - SOLDAGEM INDUSTRIAL QUALIFICADA E INSPEÇÃO     -->
+    <!-- =================================================================== -->
+    <section id="view-s3" class="page-view">
+      <!-- Hero with Interactive Auditable Weld Joint Panel -->
+      <div class="bg-blueprint text-white py-14 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center gap-2 mb-4">
+            <button onclick="navigateTo('home')" class="text-xs text-slate-400 hover:text-white"><i class="fa-solid fa-arrow-left mr-1"></i> Início</button>
+            <span class="text-slate-600">/</span>
+            <span class="font-mono text-xs text-industrial font-bold">SERVIÇO 03</span>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-electric/15 border border-electric/30 text-electric text-xs font-bold">
+                <i class="fa-solid fa-fire-flame-curved"></i> ASME IX • B31.3 • B31.1 • AWS D1.1 • NR-13
+              </span>
+              <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight">
+                Soldagem Industrial Qualificada e Inspeção de Juntas
+              </h1>
+              <p class="text-slate-300 text-base leading-relaxed">
+                Execução de soldas críticas em aço carbono, inoxidáveis austeníticos, duplex e ligas especiais com soldadores qualificados (RQS), EPS/RQPS homologadas, purga controlada com argônio e inspeção IVS 100% + ENDs.
+              </p>
+              <button onclick="scrollToActiveQuote()" class="px-6 py-3 rounded-xl bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-sm transition">
+                Mobilizar Equipe de Soldagem & CQ
+              </button>
+            </div>
+
+            <!-- Interactive Weld Cross-Section Panel -->
+            <div class="lg:col-span-6">
+              <div class="rounded-2xl bg-petrol-dark border border-white/15 p-5 shadow-2xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs text-industrial font-bold">PAINEL DE JUNTA AUDITÁVEL</span>
+                  <div class="flex gap-1.5">
+                    <button onclick="selectWeldJoint('FW-104')" id="btnJointFW104" class="px-3 py-1 rounded-lg font-mono text-xs font-bold bg-electric text-white">FW-104</button>
+                    <button onclick="selectWeldJoint('SW-218')" id="btnJointSW218" class="px-3 py-1 rounded-lg font-mono text-xs font-bold bg-white/10 text-slate-300">SW-218</button>
+                    <button onclick="selectWeldJoint('FW-309')" id="btnJointFW309" class="px-3 py-1 rounded-lg font-mono text-xs font-bold bg-white/10 text-slate-300">FW-309</button>
+                  </div>
+                </div>
+
+                <!-- Cross Section SVG -->
+                <svg viewBox="0 0 440 165" class="w-full h-auto bg-petrol-950 rounded-xl border border-white/10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Left & Right Pipe Walls -->
+                  <polygon points="30,45 185,45 208,115 30,115" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
+                  <polygon points="410,45 255,45 232,115 410,115" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
+                  <!-- Argon Purge Chamber (Bottom Internal) -->
+                  <rect x="30" y="117" width="380" height="32" fill="#0EA5E9" fill-opacity="0.14"/>
+                  <text x="220" y="137" text-anchor="middle" fill="#0EA5E9" font-family="JetBrains Mono" font-size="10" font-weight="bold">CÂMARA DE PURGA DE ARGÔNIO (O₂ &lt; 50 ppm)</text>
+                  <!-- Root Pass TIG -->
+                  <polygon points="205,95 235,95 230,118 210,118" fill="#10B981"/>
+                  <!-- Fill Pass -->
+                  <polygon points="193,66 247,66 235,95 205,95" fill="#0EA5E9"/>
+                  <!-- Cap / Acabamento -->
+                  <path d="M182 45 Q220 26 258 45 L247 66 L193 66 Z" fill="#F36C21"/>
+                  <!-- Callouts -->
+                  <text x="105" y="34" fill="#FF8A47" font-family="JetBrains Mono" font-size="10" font-weight="bold">ACABAMENTO (CAP)</text>
+                  <text x="105" y="75" fill="#38BDF8" font-family="JetBrains Mono" font-size="10" font-weight="bold">ENCHIMENTO</text>
+                  <text x="105" y="106" fill="#34D399" font-family="JetBrains Mono" font-size="10" font-weight="bold">PASSE DE RAIZ TIG</text>
+                </svg>
+
+                <div id="weldJointInfo" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escopo Técnico com Abas -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-petrol">Processos de Soldagem & Controle da Qualidade</h2>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setS3ScopeTab('proc')" id="s3TabProc" class="px-4 py-2 rounded-xl text-xs font-bold bg-petrol text-white">A. Processos de Soldagem</button>
+              <button onclick="setS3ScopeTab('cq')" id="s3TabCq" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700">B. Controle de Qualidade & ENDs</button>
+              <button onclick="setS3ScopeTab('all')" id="s3TabAll" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700">Ver Tudo</button>
+            </div>
+          </div>
+          <div id="s3ScopeGrid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- Matriz Interativa de Materiais, Normas e Linhas Críticas -->
+        <div class="rounded-2xl bg-petrol-dark text-white p-6 sm:p-8 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs text-industrial font-bold uppercase">Matriz Normativa</span>
+              <h2 class="font-display font-extrabold text-2xl">Materiais, Códigos de Projeto e Linhas Críticas</h2>
+            </div>
+            <div class="flex flex-wrap gap-2" id="s3MatrixFilter">
+              <button onclick="filterS3Matrix('all')" data-s3mat="all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-industrial text-white">Todos</button>
+              <button onclick="filterS3Matrix('asme')" data-s3mat="asme" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-200">ASME B31.3 / B31.1</button>
+              <button onclick="filterS3Matrix('nr13')" data-s3mat="nr13" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-200">NR-13 / Vasos & Caldeiras</button>
+              <button onclick="filterS3Matrix('aws')" data-s3mat="aws" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-200">AWS D1.1 / API 1104</button>
+            </div>
+          </div>
+          <div id="s3MatrixGrid" class="grid md:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- Timeline de 4 Etapas Auditáveis + 5 Benefícios -->
+        <div class="space-y-6">
+          <h2 class="font-display font-extrabold text-2xl text-petrol">Fluxo Auditável de Garantia da Qualidade (4 Etapas)</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 rounded-2xl bg-white border-l-4 border-petrol shadow-sm">
+              <div class="font-mono text-xs font-bold text-petrol">01. QUALIFICAÇÃO</div>
+              <h3 class="font-display font-bold text-base mt-1">EPS / RQPS & RQS</h3>
+              <p class="text-xs text-slate-600 mt-1">Validação documental das variáveis essenciais e sinetes ativos antes do arco aberto.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border-l-4 border-electric shadow-sm">
+              <div class="font-mono text-xs font-bold text-electric">02. ACOMPANHAMENTO</div>
+              <h3 class="font-display font-bold text-base mt-1">Fit-Up, Purga & Consumíveis</h3>
+              <p class="text-xs text-slate-600 mt-1">Controle de estufas/cochichos, pré-aquecimento, interpasse e oxímetro digital na purga.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border-l-4 border-industrial shadow-sm">
+              <div class="font-mono text-xs font-bold text-industrial">03. INSPEÇÃO</div>
+              <h3 class="font-display font-bold text-base mt-1">IVS 100% + LP/PM/US/RX</h3>
+              <p class="text-xs text-slate-600 mt-1">Inspetores N1/N2 emitindo relatórios rastreáveis vinculados ao Mapa de Soldas.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border-l-4 border-emerald shadow-sm">
+              <div class="font-mono text-xs font-bold text-emerald">04. RASTREABILIDADE</div>
+              <h3 class="font-display font-bold text-base mt-1">Encerramento no Data Book</h3>
+              <p class="text-xs text-slate-600 mt-1">Consolidação de certificados de consumíveis, laudos de END e TTPS/PWHT.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulário Interativo Serviço 03 com Seleção Múltipla -->
+        <div id="quote-s3" class="rounded-2xl bg-petrol text-white p-6 sm:p-8 shadow-xl">
+          <h3 class="font-display font-extrabold text-2xl mb-2">Mobilização de Soldagem Qualificada & ENDs</h3>
+          <form onsubmit="handleFormSubmit(event, 's3FormFeedback', 'Serviço 03: Soldagem Qualificada & Inspeção')" class="space-y-4 mt-4">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">Processos de Soldagem Requeridos:</label>
+                <div class="flex flex-wrap gap-2 text-xs">
+                  <label class="inline-flex items-center gap-1.5 bg-white/10 px-3 py-2 rounded-lg cursor-pointer"><input type="checkbox" checked class="accent-industrial"/> TIG (GTAW)</label>
+                  <label class="inline-flex items-center gap-1.5 bg-white/10 px-3 py-2 rounded-lg cursor-pointer"><input type="checkbox" checked class="accent-industrial"/> Eletrodo (SMAW)</label>
+                  <label class="inline-flex items-center gap-1.5 bg-white/10 px-3 py-2 rounded-lg cursor-pointer"><input type="checkbox" class="accent-industrial"/> MIG/Arame Tubular (GMAW/FCAW)</label>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-2">Ensaios Não Destrutivos (ENDs):</label>
+                <div class="flex flex-wrap gap-2 text-xs">
+                  <label class="inline-flex items-center gap-1.5 bg-white/10 px-3 py-2 rounded-lg cursor-pointer"><input type="checkbox" checked class="accent-electric"/> IVS 100%</label>
+                  <label class="inline-flex items-center gap-1.5 bg-white/10 px-3 py-2 rounded-lg cursor-pointer"><input type="checkbox" class="accent-electric"/> LP / PM</label>
+                  <label class="inline-flex items-center gap-1.5 bg-white/10 px-3 py-2 rounded-lg cursor-pointer"><input type="checkbox" class="accent-electric"/> Ultrassom (US)</label>
+                  <label class="inline-flex items-center gap-1.5 bg-white/10 px-3 py-2 rounded-lg cursor-pointer"><input type="checkbox" class="accent-electric"/> Radiografia (RX)</label>
+                </div>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <input type="text" required placeholder="Nome / Empresa *" class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm" />
+              <input type="text" required placeholder="Material & Espessura (Schedule) *" class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm" />
+              <button type="submit" class="py-2.5 rounded-xl bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-sm transition">
+                Solicitar Equipe Qualificada
+              </button>
+            </div>
+            <div id="s3FormFeedback" class="hidden"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: SERVIÇO 04 - PARADAS PROGRAMADAS (PG)                       -->
+    <!-- =================================================================== -->
+    <section id="view-s4" class="page-view">
+      <!-- Hero with Interactive PG Operational Dashboard -->
+      <div class="bg-blueprint text-white py-14 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center gap-2 mb-4">
+            <button onclick="navigateTo('home')" class="text-xs text-slate-400 hover:text-white"><i class="fa-solid fa-arrow-left mr-1"></i> Início</button>
+            <span class="text-slate-600">/</span>
+            <span class="font-mono text-xs text-industrial font-bold">SERVIÇO 04</span>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-industrial/20 border border-industrial text-industrial-light text-xs font-bold">
+                <i class="fa-solid fa-calendar-check"></i> Caminho Crítico • Regime 24/7 • Zero Acidentes
+              </span>
+              <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight">
+                Suporte Técnico e Mobilização para Paradas Programadas (PG)
+              </h1>
+              <p class="text-slate-300 text-base leading-relaxed">
+                Planejamento de detalhe, pré-montagem de tie-ins, gestão de SIMOPS e execução intensiva em turnos Dia e Noite para plantas de celulose, caldeiras de recuperação, turbinas e utilidades.
+              </p>
+              <button onclick="scrollToActiveQuote()" class="px-6 py-3 rounded-xl bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-sm transition">
+                Planejar Mobilização PG
+              </button>
+            </div>
+
+            <!-- Interactive PG Shift Panel -->
+            <div class="lg:col-span-6">
+              <div class="rounded-2xl bg-petrol-dark border border-white/15 p-5 shadow-2xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs text-electric font-bold">PAINEL OPERACIONAL DE PARADA GERAL (PG)</span>
+                  <div class="flex gap-1.5">
+                    <button onclick="setPgShift('dia')" id="btnPgDia" class="px-3 py-1 rounded-lg text-xs font-bold bg-industrial text-white">Turno Dia</button>
+                    <button onclick="setPgShift('noite')" id="btnPgNoite" class="px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-slate-300">Turno Noite</button>
+                    <button onclick="setPgShift('24h')" id="btnPg24h" class="px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-slate-300">Regime 24h</button>
+                  </div>
+                </div>
+                <div id="pgDashboardMetrics" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visão Geral + Cronograma PG 3 Fases + Simulador Mão de Obra -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+        <!-- 4 Cards Visão Geral -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <i class="fa-solid fa-route text-industrial text-xl mb-2"></i>
+            <h3 class="font-display font-bold text-petrol">Caminho Crítico</h3>
+            <p class="text-xs text-slate-600 mt-1">Sequenciamento hora a hora das atividades de caldeiraria, soldagem e liberação.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <i class="fa-solid fa-lock text-emerald text-xl mb-2"></i>
+            <h3 class="font-display font-bold text-petrol">Mapa de Raqueteamento</h3>
+            <p class="text-xs text-slate-600 mt-1">Controle visual e físico de raquetes, figuras-8 e bloqueios LOTO por frente.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <i class="fa-solid fa-people-group text-electric text-xl mb-2"></i>
+            <h3 class="font-display font-bold text-petrol">Mobilização Rápida</h3>
+            <p class="text-xs text-slate-600 mt-1">Efetivo local de Ribas do Rio Pardo pré-integrado e homologado para entrada imediata.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <i class="fa-solid fa-chart-line text-petrol text-xl mb-2"></i>
+            <h3 class="font-display font-bold text-petrol">Curva S & KPIs Diários</h3>
+            <p class="text-xs text-slate-600 mt-1">Acompanhamento de avanço físico (pol-diâm), pendências punch list e segurança.</p>
+          </div>
+        </div>
+
+        <!-- Cronograma PG em 3 Fases com Abas -->
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-petrol">Cronograma PG em 3 Fases</h2>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setS4PhaseTab('pre')" id="s4TabPre" class="px-4 py-2 rounded-xl text-xs font-bold bg-petrol text-white">A. Pré-Parada</button>
+              <button onclick="setS4PhaseTab('durante')" id="s4TabDurante" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700">B. Durante a Parada (24h)</button>
+              <button onclick="setS4PhaseTab('pos')" id="s4TabPos" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700">C. Pós-Parada & Partida Segura</button>
+              <button onclick="setS4PhaseTab('all')" id="s4TabAll" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700">Ver Todas</button>
+            </div>
+          </div>
+          <div id="s4PhaseContent" class="grid md:grid-cols-3 gap-5"></div>
+        </div>
+
+        <!-- Simulador Interativo de Curva de Mão de Obra (1 a 8 Frentes Simultâneas 24h) -->
+        <div class="rounded-2xl bg-petrol-dark text-white p-6 sm:p-8 border border-white/10 space-y-6">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="font-mono text-xs text-industrial font-bold uppercase">Dimensionamento de Efetivo PG</span>
+              <h2 class="font-display font-extrabold text-2xl">Simulador Interativo de Curva de Mão de Obra (24h)</h2>
+            </div>
+            <div class="font-mono text-sm bg-white/10 px-4 py-2 rounded-xl border border-white/15">
+              Frentes Simultâneas: <span id="pgFrontsValue" class="text-industrial font-bold text-lg">4 Frentes</span>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <input type="range" min="1" max="8" value="4" oninput="updatePgWorkforce(this.value)" class="w-full rp-slider" />
+            <div class="flex justify-between text-xs font-mono text-slate-400">
+              <span>1 Frente</span>
+              <span>2 Frentes</span>
+              <span>4 Frentes</span>
+              <span>6 Frentes</span>
+              <span>8 Frentes (Mega PG)</span>
+            </div>
+          </div>
+
+          <div id="pgWorkforceCards" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        </div>
+
+        <!-- 4 Barreiras Rígidas -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-5 rounded-2xl bg-white border border-slate-200">
+            <span class="font-mono text-xs text-industrial font-bold">BARREIRA 01</span>
+            <h3 class="font-display font-bold text-petrol mt-1">Gestão de SIMOPS</h3>
+            <p class="text-xs text-slate-600 mt-1">Matriz de operações simultâneas evitando sobreposição de içamento, trabalho a quente e radiografia.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-slate-200">
+            <span class="font-mono text-xs text-electric font-bold">BARREIRA 02</span>
+            <h3 class="font-display font-bold text-petrol mt-1">Passagem de Turno Dia/Noite</h3>
+            <p class="text-xs text-slate-600 mt-1">Rito formal na frente de serviço com assinatura de status de juntas e condições de segurança.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-slate-200">
+            <span class="font-mono text-xs text-emerald font-bold">BARREIRA 03</span>
+            <h3 class="font-display font-bold text-petrol mt-1">LOTO & PT Rigorosos</h3>
+            <p class="text-xs text-slate-600 mt-1">Dupla checagem de bloqueios mecânicos e elétricos antes da abertura de qualquer flange.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white border border-slate-200">
+            <span class="font-mono text-xs text-petrol font-bold">BARREIRA 04</span>
+            <h3 class="font-display font-bold text-petrol mt-1">KPIs Diários em Tempo Real</h3>
+            <p class="text-xs text-slate-600 mt-1">Boletim diário de produção, efetivo presente, desvios prevenidos e status de comissionamento.</p>
+          </div>
+        </div>
+
+        <!-- Formulário Planejamento PG -->
+        <div id="quote-s4" class="rounded-2xl bg-petrol text-white p-6 sm:p-8 shadow-xl">
+          <h3 class="font-display font-extrabold text-2xl mb-2">Solicitar Planejamento de Parada Programada (PG)</h3>
+          <form onsubmit="handleFormSubmit(event, 's4FormFeedback', 'Serviço 04: Parada Programada (PG)')" class="grid sm:grid-cols-3 gap-4 mt-4">
+            <input type="text" required placeholder="Planta / Unidade Industrial *" class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm" />
+            <input type="text" required placeholder="Janela Prevista (Ex: Out/2026 - 12 dias) *" class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm" />
+            <input type="text" required placeholder="Contato Engenharia / Planejamento *" class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm" />
+            <div class="sm:col-span-3">
+              <button type="submit" class="px-6 py-3 rounded-xl bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-sm transition">
+                Agendar Reunião de Planejamento PG
+              </button>
+              <div id="s4FormFeedback" class="hidden mt-3"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 5: SERVIÇO 05 - TESTES HIDROSTÁTICOS, PNEUMÁTICOS & DATA BOOK  -->
+    <!-- =================================================================== -->
+    <section id="view-s5" class="page-view">
+      <!-- Hero with Interactive Digital RBC Test Bench -->
+      <div class="bg-blueprint text-white py-14 border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center gap-2 mb-4">
+            <button onclick="navigateTo('home')" class="text-xs text-slate-400 hover:text-white"><i class="fa-solid fa-arrow-left mr-1"></i> Início</button>
+            <span class="text-slate-600">/</span>
+            <span class="font-mono text-xs text-industrial font-bold">SERVIÇO 05</span>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-5 space-y-5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald/15 border border-emerald/30 text-emerald text-xs font-bold">
+                <i class="fa-solid fa-gauge"></i> Instrumentação Rastreada RBC • NR-13 • ASME B31.3
+              </span>
+              <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight">
+                Testes Hidrostáticos, Pneumáticos e Comissionamento (Data Book)
+              </h1>
+              <p class="text-slate-300 text-base leading-relaxed">
+                Validação final de estanqueidade, resistência mecânica, limpeza química/flushing, line check e entrega de Data Book Técnico completo para partida segura e auditoria NR-13.
+              </p>
+              <button onclick="scrollToActiveQuote()" class="px-6 py-3 rounded-xl bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-sm transition">
+                Solicitar Comissionamento & Data Book
+              </button>
+            </div>
+
+            <!-- Interactive Digital Test Bench RBC -->
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl bg-petrol-dark border border-white/15 p-5 shadow-2xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs text-electric font-bold">BANCADA DIGITAL DE ENSAIO RBC (PMTA BASE: 20,0 bar)</span>
+                  <div class="flex gap-1.5">
+                    <button onclick="setTestBenchMode('hydro')" id="btnBenchHydro" class="px-3 py-1 rounded-lg text-xs font-bold bg-electric text-white">Hidrostático (1,5x PMTA)</button>
+                    <button onclick="setTestBenchMode('pneumo')" id="btnBenchPneumo" class="px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-slate-300">Pneumático (1,1x PMTA)</button>
+                  </div>
+                </div>
+
+                <!-- Step Buttons -->
+                <div class="grid grid-cols-5 gap-1.5 font-mono text-[11px]">
+                  <button onclick="setTestBenchStep(0)" data-bstep="0" class="bench-step-btn py-2 rounded-lg bg-white/10 text-slate-200 font-bold">25%</button>
+                  <button onclick="setTestBenchStep(1)" data-bstep="1" class="bench-step-btn py-2 rounded-lg bg-white/10 text-slate-200 font-bold">50%</button>
+                  <button onclick="setTestBenchStep(2)" data-bstep="2" class="bench-step-btn py-2 rounded-lg bg-white/10 text-slate-200 font-bold">75%</button>
+                  <button onclick="setTestBenchStep(3)" data-bstep="3" class="bench-step-btn py-2 rounded-lg bg-industrial text-white font-bold">100% Patamar</button>
+                  <button onclick="setTestBenchStep(4)" data-bstep="4" class="bench-step-btn py-2 rounded-lg bg-white/10 text-slate-200 font-bold">Drenagem</button>
+                </div>
+
+                <!-- SVG Pressure Curve -->
+                <svg viewBox="0 0 460 135" class="w-full h-auto bg-petrol-950 rounded-xl border border-white/10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="40" y1="110" x2="435" y2="110" stroke="#475569" stroke-width="1.5"/>
+                  <line x1="40" y1="20" x2="40" y2="110" stroke="#475569" stroke-width="1.5"/>
+                  <line x1="40" y1="30" x2="435" y2="30" stroke="#F36C21" stroke-dasharray="4 4" stroke-opacity="0.5"/>
+                  <text x="46" y="25" fill="#F36C21" font-family="JetBrains Mono" font-size="9">PRESSÃO DE ENSAIO (PATAMAR ESTABILIZAÇÃO)</text>
+                  <polyline id="benchCurveLine" points="40,110 110,90 180,70 250,50 310,30 385,30 430,110" stroke="#0EA5E9" stroke-width="3" fill="none"/>
+                  <circle id="benchActiveDot" cx="345" cy="30" r="6" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>
+                </svg>
+
+                <!-- Telemetry Readouts -->
+                <div id="benchTelemetryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visão Geral + Escopo + Explorador Data Book + Calculadora PMTA -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+        <!-- Escopo Técnico em 3 Fases -->
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-petrol">Ciclo Integrado de Comissionamento</h2>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setS5ScopeTab('prep')" id="s5TabPrep" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-petrol text-white">A. Preparação & Limpeza</button>
+              <button onclick="setS5ScopeTab('test')" id="s5TabTest" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700">B. Testes Hidro / Pneumáticos</button>
+              <button onclick="setS5ScopeTab('book')" id="s5TabBook" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700">C. Line Check & Data Book</button>
+              <button onclick="setS5ScopeTab('all')" id="s5TabAll" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700">Ver Completo</button>
+            </div>
+          </div>
+          <div id="s5ScopeGrid" class="grid md:grid-cols-3 gap-5"></div>
+        </div>
+
+        <!-- Explorador Interativo de Data Book Técnico & Prontuário NR-13 (6 Capítulos) -->
+        <div class="rounded-2xl bg-petrol-dark text-white p-6 sm:p-8 border border-white/10 space-y-6">
+          <div>
+            <span class="font-mono text-xs text-industrial font-bold uppercase">Rastreabilidade Total</span>
+            <h2 class="font-display font-extrabold text-2xl">Explorador de Data Book Técnico & Prontuário NR-13</h2>
+            <p class="text-xs text-slate-300 mt-1">Clique em cada capítulo para inspecionar os documentos auditáveis entregues ao cliente:</p>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 space-y-2" id="dataBookChaptersList"></div>
+            <div class="lg:col-span-7 p-6 rounded-2xl bg-petrol border border-white/15" id="dataBookChapterDetail"></div>
+          </div>
+        </div>
+
+        <!-- Protocolos Críticos de Energia Armazenada (4 Cards) -->
+        <div class="space-y-4">
+          <h2 class="font-display font-extrabold text-2xl text-petrol">Protocolos Críticos de Segurança em Testes Pressurizados</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <div class="font-mono text-xs text-industrial font-bold">PROTOCOLO 01</div>
+              <h3 class="font-display font-bold text-petrol mt-1">Isolamento de Área & Raio</h3>
+              <p class="text-xs text-slate-600 mt-1">Cálculo de energia armazenada, isolamento físico com sinalização luminosa e acesso restrito à equipe de teste.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <div class="font-mono text-xs text-electric font-bold">PROTOCOLO 02</div>
+              <h3 class="font-display font-bold text-petrol mt-1">Válvula PSV & Dupla Manometria</h3>
+              <p class="text-xs text-slate-600 mt-1">PSV calibrada em 1,05x pressão de teste e dois manômetros RBC (bomba e ponto mais elevado).</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <div class="font-mono text-xs text-emerald font-bold">PROTOCOLO 03</div>
+              <h3 class="font-display font-bold text-petrol mt-1">Controle de Cloretos (Inox)</h3>
+              <p class="text-xs text-slate-600 mt-1">Água desmineralizada/potável com teor de cloretos &lt; 30 ppm para evitar corrosão sob tensão em inox.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+              <div class="font-mono text-xs text-petrol font-bold">PROTOCOLO 04</div>
+              <h3 class="font-display font-bold text-petrol mt-1">Rampa Gradual & Despressurização</h3>
+              <p class="text-xs text-slate-600 mt-1">Incrementos escalonados com patamares de estabilização e abertura controlada de vents na drenagem.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulário com Calculadora Automática de Pressão de Teste -->
+        <div id="quote-s5" class="rounded-2xl bg-petrol text-white p-6 sm:p-8 shadow-xl space-y-6">
+          <div>
+            <h3 class="font-display font-extrabold text-2xl">Calculadora de Ensaio & Solicitação de Comissionamento</h3>
+            <p class="text-sm text-slate-300">Informe a PMTA da linha para calcular automaticamente a pressão mínima de ensaio conforme ASME B31.3 / NR-13.</p>
+          </div>
+
+          <!-- Auto Calculator Box -->
+          <div class="p-5 rounded-2xl bg-petrol-dark border border-white/15 grid sm:grid-cols-3 gap-4 items-center">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">PMTA da Linha (bar)</label>
+              <input id="pmtaInput" type="number" step="0.5" min="1" value="16" oninput="calculateTestPressure()" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white font-mono font-bold text-base" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Tipo de Ensaio</label>
+              <select id="testTypeSelect" onchange="calculateTestPressure()" class="w-full px-4 py-2.5 rounded-xl bg-petrol border border-white/20 text-white text-sm font-semibold">
+                <option value="hydro">Hidrostático (1,5 × PMTA)</option>
+                <option value="pneumo">Pneumático (1,1 × PMTA)</option>
+              </select>
+            </div>
+            <div class="p-4 rounded-xl bg-white/5 border border-industrial/40 text-center">
+              <div class="text-[11px] font-mono text-slate-300">PRESSÃO DE TESTE CALCULADA</div>
+              <div id="calculatedPressureResult" class="font-mono text-2xl font-extrabold text-industrial mt-0.5">24,0 bar</div>
+            </div>
+          </div>
+
+          <form onsubmit="handleFormSubmit(event, 's5FormFeedback', 'Serviço 05: Testes & Data Book NR-13')" class="grid sm:grid-cols-3 gap-4">
+            <input type="text" required placeholder="Nome / Empresa *" class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm" />
+            <input type="text" required placeholder="Quantidade de Test Packs / Linhas *" class="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm" />
+            <button type="submit" class="py-2.5 rounded-xl bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-sm transition">
+              Solicitar Mobilização de Teste
+            </button>
+            <div id="s5FormFeedback" class="sm:col-span-3 hidden"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- UNIFIED INSTITUTIONAL FOOTER                                          -->
+  <!-- ===================================================================== -->
+  <footer class="bg-petrol-950 text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <!-- Brand Info -->
+        <div class="lg:col-span-4 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-industrial"></span>
+            <span class="font-display font-extrabold text-white text-lg">RIO PARDO TUBULAÇÕES</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            “Precisão e segurança em cada conexão.” Engenharia de tubulações industriais, pré-fabricação de spools, soldagem qualificada, paradas programadas (PG) e comissionamento em Ribas do Rio Pardo – MS.
+          </p>
+          <div class="font-mono text-[11px] text-emerald">
+            <i class="fa-solid fa-shield-check mr-1"></i> Conformidade ASME IX • B31.3 • AWS D1.1 • NR-13
+          </div>
+        </div>
+
+        <!-- Quick Page Links -->
+        <div class="lg:col-span-5 space-y-2">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">Páginas do Portal Técnico</h4>
+          <ul class="grid sm:grid-cols-2 gap-2 text-xs">
+            <li><a href="index.html" data-route="home" class="hover:text-industrial transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-industrial"></i> Início (Institucional)</a></li>
+            <li><a href="servico-01-manutencao.html" data-route="s1" class="hover:text-industrial transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-industrial"></i> Serviço 01: Manutenção</a></li>
+            <li><a href="servico-02-spools.html" data-route="s2" class="hover:text-industrial transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-industrial"></i> Serviço 02: Spools</a></li>
+            <li><a href="servico-03-soldagem.html" data-route="s3" class="hover:text-industrial transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-industrial"></i> Serviço 03: Soldagem & END</a></li>
+            <li><a href="servico-04-paradas-pg.html" data-route="s4" class="hover:text-industrial transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-industrial"></i> Serviço 04: Paradas (PG)</a></li>
+            <li><a href="servico-05-testes.html" data-route="s5" class="hover:text-industrial transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-industrial"></i> Serviço 05: Testes & Data Book</a></li>
+          </ul>
+        </div>
+
+        <!-- Source Code Inspector Trigger -->
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Auditoria & Código</h4>
+          <p class="text-xs text-slate-400">Inspecione ou copie o código-fonte HTML completo da página ativa.</p>
+          <button onclick="openSourceModal()" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-mono text-xs font-semibold flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-code text-electric"></i> Ver / Copiar Código HTML
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <span>© 2026 Rio Pardo Tubulações e Serviços Ltda. Ribas do Rio Pardo – MS. Todos os direitos reservados.</span>
+        <span class="font-mono">SPA Unificado v2.6</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SOURCE CODE INSPECTOR MODAL                                           -->
+  <!-- ===================================================================== -->
+  <div id="sourceCodeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-petrol-950/85 backdrop-blur-sm">
+    <div class="bg-petrol-dark border border-white/20 rounded-2xl w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-white/15 flex items-center justify-between bg-petrol">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-file-code text-industrial"></i>
+          <div>
+            <h3 class="font-display font-bold text-white text-sm sm:text-base">Código-Fonte HTML da Página Ativa</h3>
+            <p id="sourceModalSubtitle" class="font-mono text-[11px] text-electric">View: Início (index.html)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="copySourceCode()" id="copySourceBtn" class="px-3.5 py-2 rounded-xl bg-emerald hover:bg-emerald/90 text-white font-display font-bold text-xs flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-copy"></i> Copiar HTML
+          </button>
+          <button onclick="closeSourceModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="p-4 overflow-auto flex-1 bg-petrol-950">
+        <textarea id="sourceCodeTextarea" readonly class="w-full h-[55vh] bg-transparent text-slate-200 font-mono text-xs focus:outline-none resize-none leading-relaxed"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & INTERACTIVE DATA                       -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. MULTI-PAGE ROUTER & NAVIGATION STATE
+    // -----------------------------------------------------------------------
+    let currentRoute = 'home';
+
+    const routeLabels = {
+      home: 'Início (index.html)',
+      s1: 'Serviço 01: Manutenção (servico-01-manutencao.html)',
+      s2: 'Serviço 02: Spools (servico-02-spools.html)',
+      s3: 'Serviço 03: Soldagem & Inspeção (servico-03-soldagem.html)',
+      s4: 'Serviço 04: Paradas PG (servico-04-paradas-pg.html)',
+      s5: 'Serviço 05: Testes & Data Book (servico-05-testes.html)'
+    };
+
+    function navigateTo(route, sectionSuffix = null) {
+      if (!routeLabels[route]) route = 'home';
+      currentRoute = route;
+
+      // Hide all views & activate target
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+      const targetView = document.getElementById(`view-${route}`);
+      if (targetView) targetView.classList.add('active');
+
+      // Update active styles on all navigation tabs (desktop, tablet, drawer)
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isTarget = btn.getAttribute('data-nav') === route;
+        if (isTarget) {
+          btn.classList.add('bg-industrial', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-200', 'hover:bg-white/10');
+        } else {
+          btn.classList.remove('bg-industrial', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-200', 'hover:bg-white/10');
+        }
+      });
+
+      // Scroll handling
+      if (sectionSuffix) {
+        const targetEl = document.getElementById(`${route}-${sectionSuffix}`);
+        if (targetEl) {
+          setTimeout(() => targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function scrollToActiveQuote() {
+      const targetId = currentRoute === 'home' ? 'home-contato' : `quote-${currentRoute}`;
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // Intercept all internal .html links and data-route anchors
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[data-route], a[href$=".html"]');
+      if (!link) return;
+      e.preventDefault();
+      const explicitRoute = link.getAttribute('data-route');
+      if (explicitRoute) {
+        navigateTo(explicitRoute);
+        return;
+      }
+      const href = link.getAttribute('href') || '';
+      if (href.includes('servico-01')) navigateTo('s1');
+      else if (href.includes('servico-02')) navigateTo('s2');
+      else if (href.includes('servico-03')) navigateTo('s3');
+      else if (href.includes('servico-04')) navigateTo('s4');
+      else if (href.includes('servico-05')) navigateTo('s5');
+      else navigateTo('home');
+    });
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobileDrawer');
+      const backdrop = document.getElementById('mobileDrawerBackdrop');
+      const isOpen = !drawer.classList.contains('translate-x-full');
+      if (isOpen) {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      } else {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. HOME PAGE: SERVICES INTERACTIVE SWITCHER
+    // -----------------------------------------------------------------------
+    const servicesData = [
+      {
+        id: 's1',
+        num: '01',
+        title: 'Manutenção Preventiva e Corretiva',
+        subtitle: 'Integridade mecânica, torqueamento ASME B16.5, válvulas e atendimento emergencial 24/7.',
+        highlights: ['Inspeção dimensional e de espessuras', 'Torqueamento hidráulico controlado', 'Substituição rápida de trechos críticos', 'Conformidade integral NR-13'],
+        icon: 'fa-wrench'
+      },
+      {
+        id: 's2',
+        num: '02',
+        title: 'Fabricação e Montagem de Spools',
+        subtitle: 'Pré-fabricação em oficina com até 80% das soldas concluídas antes da entrada em planta.',
+        highlights: ['Aço carbono, inox 304L/316L e duplex', 'Diâmetros de 1/2" até > 36"', 'Classes ASME B16.5 de 150# a 2500#', 'Rastreabilidade unitária por Tag'],
+        icon: 'fa-diagram-project'
+      },
+      {
+        id: 's3',
+        num: '03',
+        title: 'Soldagem Industrial Qualificada & Inspeção',
+        subtitle: 'Processos TIG/GTAW, SMAW, GMAW/FCAW com EPS/RQPS e ENDs 100% auditáveis.',
+        highlights: ['Purga de argônio controlada (< 50 ppm O₂)', 'IVS 100%, LP, PM, Ultrassom e RX', 'Soldadores homologados ASME IX / AWS D1.1', 'Tratamento Térmico (TTPS/PWHT)'],
+        icon: 'fa-fire-flame-curved'
+      },
+      {
+        id: 's4',
+        num: '04',
+        title: 'Suporte Técnico para Paradas Programadas (PG)',
+        subtitle: 'Mobilização intensiva Dia/Noite (24h), gestão de caminho crítico, SIMOPS e LOTO.',
+        highlights: ['Frentes simultâneas escaláveis 24h', 'Mapa de raqueteamento e bloqueios LOTO', 'Curva S e boletins diários de KPIs', 'Foco em plantas de celulose e energia'],
+        icon: 'fa-calendar-check'
+      },
+      {
+        id: 's5',
+        num: '05',
+        title: 'Testes Hidrostáticos, Pneumáticos & Data Book',
+        subtitle: 'Ensaios rastreados RBC, flushing, line check e entrega de Data Book Técnico NR-13.',
+        highlights: ['Bancada digital com dupla manometria RBC', 'Controle de cloretos (< 30 ppm) para inox', 'Data Book estruturado em 6 capítulos', 'Validação final para partida segura'],
+        icon: 'fa-gauge-high'
+      }
+    ];
+
+    let activeHomeServiceIdx = 0;
+
+    function renderHomeServices() {
+      const tabContainer = document.getElementById('homeServiceTabButtons');
+      const cardContainer = document.getElementById('homeServiceActiveCard');
+      const allContainer = document.getElementById('homeServicesAllContainer');
+
+      tabContainer.innerHTML = servicesData.map((s, idx) => `
+        <button onclick="selectHomeService(${idx})" class="px-4 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
+          idx === activeHomeServiceIdx
+            ? 'bg-petrol text-white shadow-md'
+            : 'bg-white border border-slate-200 text-slate-700 hover:border-petrol'
+        }">
+          <span class="font-mono text-industrial">${s.num}</span> ${s.title.split(' ')[0]} ${s.title.split(' ')[1] || ''}
+        </button>
+      `).join('');
+
+      const active = servicesData[activeHomeServiceIdx];
+      cardContainer.innerHTML = `
+        <div class="grid lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="inline-flex items-center gap-2 font-mono text-xs font-bold text-industrial bg-industrial/10 px-3 py-1 rounded-full">
+              ESPECIALIDADE ${active.num}
+            </div>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-petrol">${active.title}</h3>
+            <p class="text-slate-600 text-base">${active.subtitle}</p>
+            <div class="grid sm:grid-cols-2 gap-2.5 pt-2">
+              ${active.highlights.map(h => `
+                <div class="flex items-center gap-2 text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                  <i class="fa-solid fa-circle-check text-emerald"></i>
+                  <span>${h}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="lg:col-span-4 flex flex-col justify-between p-6 rounded-2xl bg-petrol-dark text-white space-y-4">
+            <div class="w-12 h-12 rounded-xl bg-industrial flex items-center justify-center text-xl">
+              <i class="fa-solid ${active.icon}"></i>
+            </div>
+            <div>
+              <div class="font-display font-bold text-lg">Página Técnica Completa</div>
+              <p class="text-xs text-slate-300 mt-1">Acesse ferramentas interativas, escopo detalhado e formulário específico deste serviço.</p>
+            </div>
+            <button onclick="navigateTo('${active.id}')" class="w-full py-3 rounded-xl bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-xs transition flex items-center justify-center gap-2">
+              Abrir Serviço ${active.num} <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      `;
+
+      allContainer.innerHTML = servicesData.map(s => `
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-petrol transition p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-industrial bg-industrial/10 px-2.5 py-1 rounded-lg">SERVIÇO ${s.num}</span>
+              <i class="fa-solid ${s.icon} text-petrol text-lg"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-petrol">${s.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${s.subtitle}</p>
+            <ul class="space-y-1.5 pt-2 border-t border-slate-100 text-xs text-slate-700">
+              ${s.highlights.map(h => `<li><i class="fa-solid fa-check text-emerald mr-1.5"></i>${h}</li>`).join('')}
+            </ul>
+          </div>
+          <button onclick="navigateTo('${s.id}')" class="w-full py-2.5 rounded-xl bg-petrol hover:bg-petrol-light text-white font-display font-bold text-xs transition flex items-center justify-center gap-2">
+            Acessar Detalhes Técnicos <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function selectHomeService(idx) {
+      activeHomeServiceIdx = idx;
+      renderHomeServices();
+    }
+
+    function setHomeServicesMode(mode) {
+      const tabsEl = document.getElementById('homeServicesTabsContainer');
+      const allEl = document.getElementById('homeServicesAllContainer');
+      const btnTabs = document.getElementById('btnHomeModeTabs');
+      const btnAll = document.getElementById('btnHomeModeAll');
+
+      if (mode === 'tabs') {
+        tabsEl.classList.remove('hidden');
+        allEl.classList.add('hidden');
+        btnTabs.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-petrol text-white shadow transition';
+        btnAll.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-petrol transition';
+      } else {
+        tabsEl.classList.add('hidden');
+        allEl.classList.remove('hidden');
+        btnAll.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-petrol text-white shadow transition';
+        btnTabs.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-petrol transition';
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. SERVIÇO 01 INTERACTIVE LOGIC
+    // -----------------------------------------------------------------------
+    function setS1Comparator(type) {
+      const btnPrev = document.getElementById('s1CompPrev');
+      const btnCorr = document.getElementById('s1CompCorr');
+      const box = document.getElementById('s1ComparatorContent');
+
+      if (type === 'prev') {
+        btnPrev.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-petrol text-white shadow transition';
+        btnCorr.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-petrol transition';
+        box.innerHTML = `
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-emerald/10 border border-emerald/25">
+              <div class="font-mono text-xs font-bold text-emerald">OBJETIVO PREVENTIVO</div>
+              <p class="text-sm text-slate-700 mt-1">Antecipar falhas por corrosão, fadiga vibracional ou perda de pré-carga em juntas flangeadas antes de ocorrências críticas.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-mono text-xs font-bold text-petrol">PLANEJAMENTO & JANELA</div>
+              <p class="text-sm text-slate-700 mt-1">Execução em campanhas semanais ou oportunidades operacionais com materiais pré-separados e zero improviso.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-mono text-xs font-bold text-electric">ENTREGÁVEIS</div>
+              <p class="text-sm text-slate-700 mt-1">Relatório fotográfico, mapa de torqueamento calibrado, checklist de purgadores/válvulas e histórico NR-13.</p>
+            </div>
+          </div>`;
+      } else {
+        btnCorr.className = 'px-4 py-2 rounded-lg text-xs font-bold bg-industrial text-white shadow transition';
+        btnPrev.className = 'px-4 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-petrol transition';
+        box.innerHTML = `
+          <div class="grid md:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-industrial/10 border border-industrial/25">
+              <div class="font-mono text-xs font-bold text-industrial">OBJETIVO CORRETIVO 24/7</div>
+              <p class="text-sm text-slate-700 mt-1">Restabelecimento rápido e seguro de linhas rompidas, vazamentos em flanges ou falhas severas de corrosão/erosão.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-mono text-xs font-bold text-petrol">MOBILIZAÇÃO EMERGENCIAL</div>
+              <p class="text-sm text-slate-700 mt-1">Acionamento imediato a partir da base de Ribas do Rio Pardo com equipe completa, soldadores e inspetor.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-mono text-xs font-bold text-electric">ENTREGÁVEIS</div>
+              <p class="text-sm text-slate-700 mt-1">Rastreabilidade de materiais substituídos, laudo IVS/END das soldas de fechamento e liberação formal de retorno.</p>
+            </div>
+          </div>`;
+      }
+    }
+
+    const s1ScopeItems = [
+      { cat: 'prev', title: '1. Inspeção Visual & Dimensional', desc: 'Verificação de alinhamento, corrosão externa, deformações e medição de espessura de parede.' },
+      { cat: 'prev', title: '2. Torqueamento ASME B16.5', desc: 'Reaperto técnico e substituição de estojos/juntas com torquímetros hidráulicos e manuais calibrados.' },
+      { cat: 'prev', title: '3. Manutenção de Válvulas', desc: 'Revisão, gaxetamento, troca de sede e substituição de válvulas gaveta, globo, esfera e borboleta.' },
+      { cat: 'prev', title: '4. Purgadores & Drenos', desc: 'Limpeza de filtros Y, substituição de purgadores termodinâmicos/boia e otimização de redes de vapor.' },
+      { cat: 'prev', title: '5. Suportação & Guias', desc: 'Ajuste de patins, suportes de mola, braçadeiras e eliminação de vibração excessiva em linhas.' },
+      { cat: 'corr', title: '1. Substituição de Trechos', desc: 'Corte a frio, remoção de segmentos comprometidos e inserção de novos carretéis ajustados em campo.' },
+      { cat: 'corr', title: '2. Contenção Emergencial', desc: 'Instalação de abraçadeiras bipartidas certificadas e dispositivos temporários de estanqueidade.' },
+      { cat: 'corr', title: '3. Troca Rápida de Componentes', desc: 'Substituição emergencial de juntas queimadas, flanges danificados, válvulas travadas e juntas de expansão.' },
+      { cat: 'corr', title: '4. Recuperação de Bocais', desc: 'Reparo de bocais em vasos/tanques e reforços estruturais conforme normas aplicáveis.' }
+    ];
+
+    function setS1ScopeTab(filter) {
+      ['Prev', 'Corr', 'All'].forEach(k => {
+        const el = document.getElementById(`s1Tab${k}`);
+        el.className = filter === k.toLowerCase()
+          ? 'px-4 py-2 rounded-xl text-xs font-bold bg-petrol text-white transition'
+          : 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700 hover:bg-slate-300 transition';
+      });
+      const list = filter === 'all' ? s1ScopeItems : s1ScopeItems.filter(i => i.cat === filter);
+      document.getElementById('s1ScopeGrid').innerHTML = list.map(item => `
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+          <span class="font-mono text-[11px] font-bold uppercase px-2.5 py-0.5 rounded ${item.cat === 'prev' ? 'bg-emerald/15 text-emerald' : 'bg-industrial/15 text-industrial'}">
+            ${item.cat === 'prev' ? 'A. Preventiva' : 'B. Corretiva'}
+          </span>
+          <h3 class="font-display font-bold text-petrol text-base mt-2">${item.title}</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    const s1MaterialsData = [
+      { cat: 'materiais', name: 'Aço Carbono ASTM A106 / A53', spec: 'Schedules 40, 80, 160 e XXS para utilidades e processo.' },
+      { cat: 'materiais', name: 'Aços Inoxidáveis 304L / 316L / Duplex', spec: 'Alta resistência à corrosão em linhas químicas e celulósicas.' },
+      { cat: 'utilidades', name: 'Vapor Saturado & Superaquecido', spec: 'Alta, média e baixa pressão com rigor NR-13.' },
+      { cat: 'utilidades', name: 'Água Industrial, Desmi & Incêndio', spec: 'Redes de resfriamento, alimentação de caldeiras e hidrantes.' },
+      { cat: 'quimica', name: 'Licores Negro, Branco e Verde', spec: 'Linhas de cozimento, evaporação e caustificação.' },
+      { cat: 'quimica', name: 'Soda Cáustica, Ácido Sulfúrico & ClO₂', spec: 'Juntas PTFE/Grafite e protocolos rígidos de descontaminação.' },
+      { cat: 'utilidades', name: 'Ar Comprimido & Gases Industriais', spec: 'Instrumentação, serviço, nitrogênio e oxigênio.' },
+      { cat: 'quimica', name: 'Massa Celulósica & Rejeitos', spec: 'Tubulações de grande diâmetro e válvulas guilhotina.' }
+    ];
+
+    function filterS1Materials(cat) {
+      document.querySelectorAll('#s1FilterButtons button').forEach(b => {
+        b.className = b.getAttribute('data-s1filter') === cat
+          ? 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-industrial text-white'
+          : 'px-3.5 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20';
+      });
+      const items = cat === 'all' ? s1MaterialsData : s1MaterialsData.filter(m => m.cat === cat);
+      document.getElementById('s1MaterialsGrid').innerHTML = items.map(m => `
+        <div class="p-4 rounded-xl bg-petrol border border-white/15">
+          <div class="font-display font-bold text-sm text-white">${m.name}</div>
+          <p class="text-xs text-slate-300 mt-1">${m.spec}</p>
+        </div>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. SERVIÇO 02 INTERACTIVE LOGIC (SPOOLS)
+    // -----------------------------------------------------------------------
+    const spoolHotspots = {
+      1: {
+        title: 'Ponto 1: Flanges WN / SO / BL / LJ (ASME B16.5)',
+        detail: 'Alinhamento de furação (two-hole) com tolerância angular < 0,5°, faceamento RF/RTJ preservado e rastreabilidade gravada na borda.'
+      },
+      2: {
+        title: 'Ponto 2: Solda de Oficina (Shop Weld - GTAW/SMAW)',
+        detail: 'Executada em posicionador giratório na oficina de Ribas do Rio Pardo com EPS qualificada e inspeção IVS + END prévia à expedição.'
+      },
+      3: {
+        title: 'Ponto 3: Curvas & Rastreabilidade Unitária (Tag SP-02A)',
+        detail: 'Curvas raio longo ASME B16.9 com identificação indelével da Tag do Spool, número do isométrico e corrida do material.'
+      },
+      4: {
+        title: 'Ponto 4: Biselamento Mecânico ASME B16.25 & Tie-In de Campo',
+        detail: 'Extremidade preparada mecanicamente (37,5° ± 2,5°) protegida com tampão para encaixe rápido na junta de fechamento em campo.'
+      }
+    };
+
+    function selectSpoolHotspot(num) {
+      const h = spoolHotspots[num];
+      document.getElementById('spoolHotspotDetail').innerHTML = `
+        <div class="font-display font-bold text-industrial text-sm">${h.title}</div>
+        <p class="text-xs text-slate-200 mt-1 leading-relaxed">${h.detail}</p>
+      `;
+    }
+
+    const s2ScopeItems = [
+      { cat: 'shop', title: '1. Corte & Biselamento Mecanizado', desc: 'Preparação geométrica exata de tubulações de 1/2" até > 36" sem zona termicamente afetada irregular.' },
+      { cat: 'shop', title: '2. Ponteamento em Gabaritos', desc: 'Garantia de cotas lineares, paralelismo e esquadro de flanges conforme tolerâncias PFI ES-3.' },
+      { cat: 'shop', title: '3. Soldagem de Oficina (80% do Escopo)', desc: 'Alta produtividade em ambiente protegido de intempéries e com controle rígido de consumíveis.' },
+      { cat: 'shop', title: '4. ENDs & Controle Dimensional', desc: 'Ensaios não destrutivos e emissão de croqui dimensional antes da liberação para pintura.' },
+      { cat: 'shop', title: '5. Jateamento, Pintura & Tagging', desc: 'Aplicação de esquema anticorrosivo especificado e identificação por plaqueta metálica.' },
+      { cat: 'field', title: '1. Logística Sequenciada (Just-in-Time)', desc: 'Transporte dedicado da oficina até a frente de montagem na ordem exata de instalação.' },
+      { cat: 'field', title: '2. Içamento & Posicionamento', desc: 'Plano de rigging, talhas certificadas e apoio sobre suportes definitivos.' },
+      { cat: 'field', title: '3. Soldas de Campo (Field Welds)', desc: 'Execução das juntas de fechamento (20% restantes) com purga controlada e inspeção 100%.' },
+      { cat: 'field', title: '4. Torqueamento & Entrega Line Check', desc: 'Fechamento final de flanges com torquímetro calibrado e assinatura do checklist.' }
+    ];
+
+    function setS2ScopeTab(filter) {
+      ['Shop', 'Field', 'All'].forEach(k => {
+        const el = document.getElementById(`s2Tab${k}`);
+        el.className = filter === k.toLowerCase()
+          ? 'px-4 py-2 rounded-xl text-xs font-bold bg-petrol text-white'
+          : 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700';
+      });
+      const list = filter === 'all' ? s2ScopeItems : s2ScopeItems.filter(i => i.cat === filter);
+      document.getElementById('s2ScopeGrid').innerHTML = list.map(i => `
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+          <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded ${i.cat === 'shop' ? 'bg-electric/15 text-electric' : 'bg-industrial/15 text-industrial'}">
+            ${i.cat === 'shop' ? 'A. Oficina' : 'B. Campo'}
+          </span>
+          <h3 class="font-display font-bold text-petrol text-base mt-2">${i.title}</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">${i.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    const dnSteps = [
+      { label: '1/2" (DN 15)', wall: 'Sch 40 / 80 / 160', proc: 'GTAW (TIG) Integral', app: 'Instrumentação, drenos e linhas piloto' },
+      { label: '1" (DN 25)', wall: 'Sch 40 / 80', proc: 'GTAW (TIG) Integral', app: 'Utilidades auxiliares e amostragem' },
+      { label: '2" (DN 50)', wall: 'Sch 40 / 80', proc: 'GTAW + SMAW', app: 'Condensado, ar comprimido e dosagem química' },
+      { label: '3" (DN 80)', wall: 'Sch 40 / 80', proc: 'GTAW + SMAW / FCAW', app: 'Redes secundárias de vapor e água' },
+      { label: '4" (DN 100)', wall: 'Sch 40 / 80', proc: 'GTAW + SMAW / FCAW', app: 'Processo industrial e linhas de licor' },
+      { label: '6" (DN 150)', wall: 'Sch 40 / 80', proc: 'GTAW Raiz + SMAW/FCAW', app: 'Headers de distribuição e bombas de processo' },
+      { label: '8" (DN 200)', wall: 'Sch 20 / 40 / 80', proc: 'GTAW Raiz + FCAW/SMAW', app: 'Troncos principais de utilidades e massa' },
+      { label: '12" (DN 300)', wall: 'Sch STD / XS', proc: 'GTAW + FCAW Mecanizado', app: 'Adutoras industriais e linhas de vapor MP' },
+      { label: '18" (DN 450)', wall: 'Sch STD / XS', proc: 'GTAW + FCAW / SAW', app: 'Coletores principais e torres de processo' },
+      { label: '24" (DN 600)', wall: 'Sch STD / Calandrado', proc: 'GTAW + FCAW Dupla Face', app: 'Redes troncos de água de resfriamento e GNC' },
+      { label: '> 36" (DN 900+)', wall: 'Calandrado Sob Medida', proc: 'Processo Misto Qualificado', app: 'Dutos de processo, água bruta e efluentes' }
+    ];
+    let currentDnIdx = 5;
+    let currentAsmeClass = '150#';
+    let currentS2Mat = 'all';
+
+    function updateDnSimulator(idx) {
+      currentDnIdx = parseInt(idx, 10);
+      const item = dnSteps[currentDnIdx];
+      document.getElementById('dnValueDisplay').textContent = item.label;
+      document.getElementById('dnSpecOutput').innerHTML = `
+        <div class="font-mono text-xs text-electric font-bold">CONFIGURAÇÃO SELECIONADA</div>
+        <div class="text-sm font-bold text-white">Diâmetro: ${item.label} | Classe: ${currentAsmeClass}</div>
+        <div class="text-xs text-slate-300"><strong>Espessuras:</strong> ${item.wall}</div>
+        <div class="text-xs text-slate-300"><strong>Processo Recomendado:</strong> ${item.proc}</div>
+        <div class="text-xs text-emerald"><strong>Aplicação Típica:</strong> ${item.app}</div>
+      `;
+    }
+
+    function selectAsmeClass(cls) {
+      currentAsmeClass = cls;
+      document.querySelectorAll('.asme-cls-btn').forEach(btn => {
+        btn.className = btn.textContent.trim() === cls
+          ? 'asme-cls-btn px-3 py-1.5 rounded-lg bg-electric text-white font-bold'
+          : 'asme-cls-btn px-3 py-1.5 rounded-lg bg-white/10 text-slate-200';
+      });
+      updateDnSimulator(currentDnIdx);
+    }
+
+    function setS2MaterialFilter(mat) {
+      currentS2Mat = mat;
+      document.querySelectorAll('#s2MatFilter button').forEach(btn => {
+        btn.className = btn.getAttribute('data-s2mat') === mat
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-industrial text-white'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-200';
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. SERVIÇO 03 INTERACTIVE LOGIC (WELDING & INSPECTION)
+    // -----------------------------------------------------------------------
+    const weldJointsData = {
+      'FW-104': {
+        welder: 'Sinete: RP-W12 (ASME IX)',
+        eps: 'EPS-RP-004 (A106 Gr.B)',
+        process: 'Raiz GTAW + Ench. SMAW',
+        status: 'APROVADO (IVS + 100% RX)'
+      },
+      'SW-218': {
+        welder: 'Sinete: RP-W07 (ASME IX)',
+        eps: 'EPS-RP-011 (Inox 316L)',
+        process: 'GTAW c/ Purga Argônio',
+        status: 'APROVADO (IVS + 100% LP)'
+      },
+      'FW-309': {
+        welder: 'Sinete: RP-W19 (ASME IX)',
+        eps: 'EPS-RP-018 (Duplex 2205)',
+        process: 'GTAW Raiz + FCAW',
+        status: 'APROVADO (IVS + US + Ferrita)'
+      }
+    };
+
+    function selectWeldJoint(code) {
+      ['FW-104', 'SW-218', 'FW-309'].forEach(c => {
+        const id = `btnJoint${c.replace('-', '')}`;
+        document.getElementById(id).className = c === code
+          ? 'px-3 py-1 rounded-lg font-mono text-xs font-bold bg-electric text-white'
+          : 'px-3 py-1 rounded-lg font-mono text-xs font-bold bg-white/10 text-slate-300';
+      });
+      const j = weldJointsData[code];
+      document.getElementById('weldJointInfo').innerHTML = `
+        <div class="p-2.5 rounded-xl bg-petrol border border-white/10"><div class="text-slate-400 text-[10px]">SOLDADOR</div><div class="font-mono font-bold text-white mt-0.5">${j.welder}</div></div>
+        <div class="p-2.5 rounded-xl bg-petrol border border-white/10"><div class="text-slate-400 text-[10px]">PROCEDIMENTO</div><div class="font-mono font-bold text-electric mt-0.5">${j.eps}</div></div>
+        <div class="p-2.5 rounded-xl bg-petrol border border-white/10"><div class="text-slate-400 text-[10px]">PROCESSO</div><div class="font-mono font-bold text-industrial mt-0.5">${j.process}</div></div>
+        <div class="p-2.5 rounded-xl bg-petrol border border-white/10"><div class="text-slate-400 text-[10px]">STATUS CQ</div><div class="font-mono font-bold text-emerald mt-0.5">${j.status}</div></div>
+      `;
+    }
+
+    const s3ScopeItems = [
+      { cat: 'proc', title: 'TIG / GTAW', desc: 'Soldagem de alta pureza para passes de raiz e tubulações de aço inoxidável e ligas especiais.' },
+      { cat: 'proc', title: 'Eletrodo Revestido (SMAW)', desc: 'Versatilidade e robustez para montagem em campo, posições 5G/6G e reparos estruturais.' },
+      { cat: 'proc', title: 'GMAW / FCAW (Arame Tubular)', desc: 'Alta taxa de deposição em pré-fabricação de spools e grandes diâmetros.' },
+      { cat: 'proc', title: 'Gestão de Consumíveis', desc: 'Estufas estacionárias, cochichos portáteis com termômetro e rastreabilidade por lote.' },
+      { cat: 'cq', title: 'Inspeção Antes & Durante', desc: 'Conferência de bisel, abertura de raiz, pré-aquecimento e controle de temperatura interpasse.' },
+      { cat: 'cq', title: 'IVS 100% (Visual Dimensional)', desc: 'Inspeção visual em 100% das juntas soldadas por inspetor qualificado SNQC/FBTS.' },
+      { cat: 'cq', title: 'LP, PM, Ultrassom & RX', desc: 'Coordenação e execução de ensaios volumétricos e superficiais conforme criticidade da linha.' },
+      { cat: 'cq', title: 'TTPS / PWHT', desc: 'Tratamento térmico pós-soldagem com registro gráfico calibrado para alívio de tensões.' }
+    ];
+
+    function setS3ScopeTab(filter) {
+      ['Proc', 'Cq', 'All'].forEach(k => {
+        document.getElementById(`s3Tab${k}`).className = filter === k.toLowerCase()
+          ? 'px-4 py-2 rounded-xl text-xs font-bold bg-petrol text-white'
+          : 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700';
+      });
+      const items = filter === 'all' ? s3ScopeItems : s3ScopeItems.filter(i => i.cat === filter);
+      document.getElementById('s3ScopeGrid').innerHTML = items.map(i => `
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+          <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded ${i.cat === 'proc' ? 'bg-industrial/15 text-industrial' : 'bg-electric/15 text-electric'}">
+            ${i.cat === 'proc' ? 'A. Processo' : 'B. CQ & END'}
+          </span>
+          <h3 class="font-display font-bold text-petrol text-base mt-2">${i.title}</h3>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">${i.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    const s3MatrixItems = [
+      { tag: 'asme', code: 'ASME B31.3 / ASME IX', mat: 'Aço Inox 304L / 316L / Duplex', desc: 'Tubulações de processo químico, licor e fluidos corrosivos com purga de argônio monitorada.' },
+      { tag: 'nr13', code: 'NR-13 / ASME B31.1', mat: 'Aço Carbono A106 Gr.B / Liga P11/P22', desc: 'Linhas de vapor de alta pressão, caldeiras de recuperação e água de alimentação.' },
+      { tag: 'aws', code: 'AWS D1.1 / API 1104', mat: 'Aços Estruturais & Dutos de Transporte', desc: 'Pipe-racks, suportes especiais, adutoras e linhas de transferência de longa distância.' }
+    ];
+
+    function filterS3Matrix(tag) {
+      document.querySelectorAll('#s3MatrixFilter button').forEach(b => {
+        b.className = b.getAttribute('data-s3mat') === tag
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-industrial text-white'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white/10 text-slate-200';
+      });
+      const list = tag === 'all' ? s3MatrixItems : s3MatrixItems.filter(i => i.tag === tag);
+      document.getElementById('s3MatrixGrid').innerHTML = list.map(i => `
+        <div class="p-5 rounded-xl bg-petrol border border-white/15 space-y-2">
+          <div class="font-mono text-xs text-electric font-bold">${i.code}</div>
+          <div class="font-display font-bold text-base text-white">${i.mat}</div>
+          <p class="text-xs text-slate-300">${i.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. SERVIÇO 04 INTERACTIVE LOGIC (PARADAS PROGRAMADAS - PG)
+    // -----------------------------------------------------------------------
+    const pgShiftStats = {
+      dia: [
+        { label: 'Caminho Crítico', val: '98,4% No Prazo', color: 'text-emerald' },
+        { label: 'Raqueteamento LOTO', val: '42 / 42 Bloqueados', color: 'text-electric' },
+        { label: 'Juntas Soldadas/Turno', val: '68 Juntas', color: 'text-industrial' },
+        { label: 'Polegadas-Diâmetro', val: '410 pol-diâm', color: 'text-white' },
+        { label: 'Flanges Torqueados', val: '54 Juntas', color: 'text-electric' },
+        { label: 'Índice Segurança', val: 'ZERO ACIDENTES', color: 'text-emerald' }
+      ],
+      noite: [
+        { label: 'Caminho Crítico', val: '99,1% No Prazo', color: 'text-emerald' },
+        { label: 'Raqueteamento LOTO', val: '42 / 42 Verificados', color: 'text-electric' },
+        { label: 'Juntas Soldadas/Turno', val: '62 Juntas', color: 'text-industrial' },
+        { label: 'Polegadas-Diâmetro', val: '380 pol-diâm', color: 'text-white' },
+        { label: 'ENDs / Radiografia', val: '100% Janela Noturna', color: 'text-electric' },
+        { label: 'Índice Segurança', val: 'ZERO ACIDENTES', color: 'text-emerald' }
+      ],
+      '24h': [
+        { label: 'Caminho Crítico', val: '100% Sincronizado', color: 'text-emerald' },
+        { label: 'Mapa LOTO Ativo', val: '84 Pontos Auditados', color: 'text-electric' },
+        { label: 'Juntas Soldadas/Dia', val: '130 Juntas/24h', color: 'text-industrial' },
+        { label: 'Polegadas-Diâmetro/Dia', val: '790 pol-diâm', color: 'text-white' },
+        { label: 'Flanges Torqueados/Dia', val: '106 Juntas', color: 'text-electric' },
+        { label: 'Índice Segurança', val: 'ZERO ACIDENTES', color: 'text-emerald' }
+      ]
+    };
+
+    function setPgShift(mode) {
+      ['Dia', 'Noite', '24h'].forEach(k => {
+        const key = k.toLowerCase();
+        document.getElementById(`btnPg${k}`).className = key === mode
+          ? 'px-3 py-1 rounded-lg text-xs font-bold bg-industrial text-white'
+          : 'px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-slate-300';
+      });
+      document.getElementById('pgDashboardMetrics').innerHTML = pgShiftStats[mode].map(m => `
+        <div class="p-3 rounded-xl bg-petrol border border-white/10">
+          <div class="text-[10px] font-mono text-slate-400 uppercase">${m.label}</div>
+          <div class="font-display font-extrabold text-sm sm:text-base ${m.color} mt-1">${m.val}</div>
+        </div>
+      `).join('');
+    }
+
+    const s4Phases = [
+      { key: 'pre', title: 'A. Pré-Parada (Planejamento & Pré-Montagem)', items: ['Levantamento de campo e conferência de isométricos', 'Pré-fabricação de spools e tie-ins em oficina', 'Integração de efetivo, exames e passaportes de segurança', 'Logística de andaimes, iluminação e conteinerização'] },
+      { key: 'durante', title: 'B. Durante a Parada (Execução 24h)', items: ['Bloqueio LOTO, abertura de linhas e raqueteamento', 'Corte, ajuste, soldagem qualificada e ENDs em janela', 'Torqueamento controlado e fechamento de flanges', 'Gestão horária de caminho crítico e SIMOPS'] },
+      { key: 'pos', title: 'C. Pós-Parada & Partida Segura', items: ['Desraqueteamento rastreado com dupla conferência', 'Testes de estanqueidade e line check conjunto', 'Baixa de pendências impeditivas (Punch List A)', 'Acompanhamento assistido no start-up da planta'] }
+    ];
+
+    function setS4PhaseTab(tab) {
+      ['Pre', 'Durante', 'Pos', 'All'].forEach(k => {
+        document.getElementById(`s4Tab${k}`).className = tab === k.toLowerCase()
+          ? 'px-4 py-2 rounded-xl text-xs font-bold bg-petrol text-white'
+          : 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700';
+      });
+      const list = tab === 'all' ? s4Phases : s4Phases.filter(p => p.key === tab);
+      document.getElementById('s4PhaseContent').innerHTML = list.map(p => `
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3 ${tab !== 'all' ? 'md:col-span-3' : ''}">
+          <h3 class="font-display font-bold text-petrol text-lg">${p.title}</h3>
+          <ul class="space-y-2 text-sm text-slate-600">
+            ${p.items.map(it => `<li><i class="fa-solid fa-circle-check text-emerald mr-2"></i>${it}</li>`).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    function updatePgWorkforce(fronts) {
+      const f = parseInt(fronts, 10);
+      document.getElementById('pgFrontsValue').textContent = `${f} ${f === 1 ? 'Frente' : 'Frentes'}`;
+      const lideranca = Math.max(2, Math.ceil(f * 1.5));
+      const soldadores = f * 6;
+      const encanadores = f * 8;
+      const ssmaCq = Math.max(2, f * 2);
+
+      document.getElementById('pgWorkforceCards').innerHTML = `
+        <div class="p-4 rounded-xl bg-petrol border border-white/15">
+          <div class="text-xs text-slate-300">Liderança & Planejamento</div>
+          <div class="font-display font-extrabold text-2xl text-electric mt-1">${lideranca} prof.</div>
+          <div class="text-[11px] text-slate-400 mt-1">Coordenação, Supervisão Dia/Noite</div>
+        </div>
+        <div class="p-4 rounded-xl bg-petrol border border-white/15">
+          <div class="text-xs text-slate-300">Soldadores Qualificados</div>
+          <div class="font-display font-extrabold text-2xl text-industrial mt-1">${soldadores} prof.</div>
+          <div class="text-[11px] text-slate-400 mt-1">TIG / SMAW / FCAW (Turnos A/B)</div>
+        </div>
+        <div class="p-4 rounded-xl bg-petrol border border-white/15">
+          <div class="text-xs text-slate-300">Encanadores & Caldeireiros</div>
+          <div class="font-display font-extrabold text-2xl text-white mt-1">${encanadores} prof.</div>
+          <div class="text-[11px] text-slate-400 mt-1">Ajuste, Raqueteamento & Torque</div>
+        </div>
+        <div class="p-4 rounded-xl bg-petrol border border-white/15">
+          <div class="text-xs text-slate-300">TSTs & Inspetores CQ</div>
+          <div class="font-display font-extrabold text-2xl text-emerald mt-1">${ssmaCq} prof.</div>
+          <div class="text-[11px] text-slate-400 mt-1">SSMA Integral & Liberação IVS</div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. SERVIÇO 05 INTERACTIVE LOGIC (TEST BENCHES & DATA BOOK)
+    // -----------------------------------------------------------------------
+    let benchMode = 'hydro';
+    let benchStep = 3;
+
+    const benchStepsData = [
+      { pct: 0.25, label: '25% Rampa Inicial', dotX: 110, dotY: 90, status: 'Inspeção Preliminar Juntas' },
+      { pct: 0.50, label: '50% Patamar Interm.', dotX: 180, dotY: 70, status: 'Estabilização & Purga Ar' },
+      { pct: 0.75, label: '75% Pré-Patamar', dotX: 250, dotY: 50, status: 'Monitoramento Deformação' },
+      { pct: 1.00, label: '100% Estabilização', dotX: 345, dotY: 30, status: 'HOLD TIME AUDITADO RBC' },
+      { pct: 0.00, label: 'Drenagem Controlada', dotX: 430, dotY: 110, status: 'Vents Abertos / Secagem' }
+    ];
+
+    function setTestBenchMode(mode) {
+      benchMode = mode;
+      document.getElementById('btnBenchHydro').className = mode === 'hydro'
+        ? 'px-3 py-1 rounded-lg text-xs font-bold bg-electric text-white'
+        : 'px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-slate-300';
+      document.getElementById('btnBenchPneumo').className = mode === 'pneumo'
+        ? 'px-3 py-1 rounded-lg text-xs font-bold bg-industrial text-white'
+        : 'px-3 py-1 rounded-lg text-xs font-bold bg-white/10 text-slate-300';
+      renderTestBench();
+    }
+
+    function setTestBenchStep(step) {
+      benchStep = step;
+      document.querySelectorAll('.bench-step-btn').forEach(btn => {
+        btn.className = parseInt(btn.getAttribute('data-bstep'), 10) === step
+          ? 'bench-step-btn py-2 rounded-lg bg-industrial text-white font-bold'
+          : 'bench-step-btn py-2 rounded-lg bg-white/10 text-slate-200 font-bold';
+      });
+      renderTestBench();
+    }
+
+    function renderTestBench() {
+      const basePmta = 20.0;
+      const targetMax = benchMode === 'hydro' ? basePmta * 1.5 : basePmta * 1.1;
+      const stepObj = benchStepsData[benchStep];
+      const p1 = (targetMax * stepObj.pct).toFixed(1);
+      const p2 = Math.max(0, (targetMax * stepObj.pct - (benchStep === 4 ? 0 : 0.2))).toFixed(1);
+
+      const dot = document.getElementById('benchActiveDot');
+      dot.setAttribute('cx', stepObj.dotX);
+      dot.setAttribute('cy', stepObj.dotY);
+
+      document.getElementById('benchTelemetryGrid').innerHTML = `
+        <div class="p-3 rounded-xl bg-petrol border border-white/10">
+          <div class="text-[10px] font-mono text-slate-400">MANÔMETRO 01 (BOMBA)</div>
+          <div class="font-mono font-bold text-base text-electric mt-0.5">${p1} bar</div>
+          <div class="text-[10px] text-emerald">Cert. RBC #4812</div>
+        </div>
+        <div class="p-3 rounded-xl bg-petrol border border-white/10">
+          <div class="text-[10px] font-mono text-slate-400">MANÔMETRO 02 (TOPO)</div>
+          <div class="font-mono font-bold text-base text-white mt-0.5">${p2} bar</div>
+          <div class="text-[10px] text-emerald">Cert. RBC #4819</div>
+        </div>
+        <div class="p-3 rounded-xl bg-petrol border border-white/10">
+          <div class="text-[10px] font-mono text-slate-400">PSV & CLORETOS</div>
+          <div class="font-mono font-bold text-xs text-industrial mt-1">PSV ${(targetMax * 1.05).toFixed(1)} bar</div>
+          <div class="text-[10px] text-slate-300">Cl⁻: 14 ppm (&lt; 30)</div>
+        </div>
+        <div class="p-3 rounded-xl bg-petrol border border-white/10">
+          <div class="text-[10px] font-mono text-slate-400">CHECKLIST APR / PT</div>
+          <div class="font-mono font-bold text-xs text-emerald mt-1">${stepObj.status}</div>
+          <div class="text-[10px] text-slate-300">${stepObj.label}</div>
+        </div>
+      `;
+    }
+
+    const s5ScopeItems = [
+      { cat: 'prep', title: 'A. Preparação, Test Packs & Flushing', desc: 'Elaboração de fluxogramas de teste, instalação de raquetes, flushing com água em alta velocidade e steam blowing.' },
+      { cat: 'test', title: 'B. Testes Hidrostáticos & Pneumáticos', desc: 'Pressurização controlada (1,5x ou 1,1x PMTA) com dupla manometria calibrada RBC e registro gráfico.' },
+      { cat: 'book', title: 'C. Line Check & Data Book Técnico', desc: 'Caminhamento final conjunto, baixa de pendências Tipo A e entrega de Data Book digital/físico NR-13.' }
+    ];
+
+    function setS5ScopeTab(tab) {
+      ['Prep', 'Test', 'Book', 'All'].forEach(k => {
+        document.getElementById(`s5Tab${k}`).className = tab === k.toLowerCase()
+          ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-petrol text-white'
+          : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700';
+      });
+      const list = tab === 'all' ? s5ScopeItems : s5ScopeItems.filter(i => i.cat === tab);
+      document.getElementById('s5ScopeGrid').innerHTML = list.map(i => `
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm ${tab !== 'all' ? 'md:col-span-3' : ''}">
+          <h3 class="font-display font-bold text-petrol text-lg">${i.title}</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">${i.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    const dataBookChapters = [
+      {
+        cap: 'Cap. 01',
+        title: 'Certificados de Materiais & Consumíveis',
+        docs: ['Certificados de qualidade 3.1 / 3.2 de tubos, conexões e flanges', 'Mapa de transferência de corrida (Heat Number)', 'Certificados de lote de varetas TIG, eletrodos e arames']
+      },
+      {
+        cap: 'Cap. 02',
+        title: 'Mapas de Solda & EPS / RQPS / RQS',
+        docs: ['Isométricos com numeração individual de todas as juntas', 'Especificações de Procedimento de Soldagem (EPS) e RQPS', 'Relação de Soldadores Qualificados (RQS) e sinetes']
+      },
+      {
+        cap: 'Cap. 03',
+        title: 'Laudos de IVS & Ensaios Não Destrutivos (ENDs)',
+        docs: ['Relatórios de Inspeção Visual e Dimensional (IVS 100%)', 'Laudos de Líquido Penetrante (LP) e Partículas Magnéticas (PM)', 'Laudos de Ultrassom (US), Radiografia (RX) e TTPS']
+      },
+      {
+        cap: 'Cap. 04',
+        title: 'Certificados RBC (Manômetros & Torquímetros)',
+        docs: ['Certificados de calibração rastreados à Rede Brasileira de Calibração (RBC)', 'Certificados de calibração de válvulas de alívio (PSV)', 'Planilhas de torqueamento controlado por junta flangeada']
+      },
+      {
+        cap: 'Cap. 05',
+        title: 'Relatórios de Teste Hidrostático / Pneumático',
+        docs: ['Fluxogramas de Test Packs com limites de bateria destacados', 'Registros gráficos e boletins assinados pela fiscalização', 'Laudo físico-químico da água de teste (teor de cloretos)']
+      },
+      {
+        cap: 'Cap. 06',
+        title: 'Desenhos As-Built & Punch List Tipo A',
+        docs: ['Isométricos atualizados conforme construído (As-Built)', 'Relatório de Line Check e encerramento de pendências impeditivas (Tipo A)', 'Termo de Entrega Técnica para Prontuário NR-13']
+      }
+    ];
+    let activeChapterIdx = 0;
+
+    function renderDataBookExplorer() {
+      document.getElementById('dataBookChaptersList').innerHTML = dataBookChapters.map((c, idx) => `
+        <button onclick="selectDataBookChapter(${idx})" class="w-full text-left p-3.5 rounded-xl border transition flex items-center justify-between ${
+          idx === activeChapterIdx
+            ? 'bg-industrial border-industrial text-white font-bold shadow'
+            : 'bg-petrol border-white/10 text-slate-200 hover:border-white/30'
+        }">
+          <span class="text-xs sm:text-sm"><strong class="font-mono mr-2">${c.cap}</strong> ${c.title}</span>
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
+      `).join('');
+
+      const active = dataBookChapters[activeChapterIdx];
+      document.getElementById('dataBookChapterDetail').innerHTML = `
+        <div class="font-mono text-xs text-electric font-bold">${active.cap} // DOCUMENTAÇÃO AUDITÁVEL</div>
+        <h3 class="font-display font-extrabold text-xl text-white mt-1 mb-4">${active.title}</h3>
+        <ul class="space-y-3 text-sm text-slate-200">
+          ${active.docs.map(d => `
+            <li class="flex items-start gap-2.5 p-3 rounded-xl bg-petrol-dark/70 border border-white/10">
+              <i class="fa-solid fa-file-shield text-emerald mt-0.5"></i>
+              <span>${d}</span>
+            </li>
+          `).join('')}
+        </ul>
+      `;
+    }
+
+    function selectDataBookChapter(idx) {
+      activeChapterIdx = idx;
+      renderDataBookExplorer();
+    }
+
+    function calculateTestPressure() {
+      const pmta = parseFloat(document.getElementById('pmtaInput').value) || 0;
+      const type = document.getElementById('testTypeSelect').value;
+      const factor = type === 'hydro' ? 1.5 : 1.1;
+      const result = (pmta * factor).toFixed(1).replace('.', ',');
+      document.getElementById('calculatedPressureResult').textContent = `${result} bar`;
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. UNIFIED FORM FEEDBACK HANDLER (NO ALERT())
+    // -----------------------------------------------------------------------
+    function handleFormSubmit(event, feedbackId, serviceLabel) {
+      event.preventDefault();
+      const box = document.getElementById(feedbackId);
+      const protocol = `RP-${Math.floor(100000 + Math.random() * 900000)}`;
+      box.className = 'mt-4 p-4 rounded-xl bg-emerald/15 border border-emerald text-emerald text-xs sm:text-sm font-medium flex items-start gap-3';
+      box.innerHTML = `
+        <i class="fa-solid fa-circle-check text-lg mt-0.5"></i>
+        <div>
+          <strong class="block font-display">Solicitação Registrada com Sucesso! (Protocolo ${protocol})</strong>
+          <span>Recebemos sua demanda para <strong>${serviceLabel}</strong>. Nossa engenharia em Ribas do Rio Pardo – MS entrará em contato em breve.</span>
+        </div>
+      `;
+      event.target.reset();
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. SOURCE CODE MODAL INSPECTOR & CLIPBOARD COPY
+    // -----------------------------------------------------------------------
+    function openSourceModal() {
+      const modal = document.getElementById('sourceCodeModal');
+      const subtitle = document.getElementById('sourceModalSubtitle');
+      const textarea = document.getElementById('sourceCodeTextarea');
+
+      subtitle.textContent = `Página Ativa: ${routeLabels[currentRoute]}`;
+      textarea.value = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSourceModal() {
+      const modal = document.getElementById('sourceCodeModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copySourceCode() {
+      const textarea = document.getElementById('sourceCodeTextarea');
+      textarea.select();
+      textarea.setSelectionRange(0, 999999);
+      document.execCommand('copy');
+
+      const btn = document.getElementById('copySourceBtn');
+      const originalHtml = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-check"></i> Copiado!';
+      setTimeout(() => { btn.innerHTML = originalHtml; }, 2200);
+    }
+
+    // -----------------------------------------------------------------------
+    // 10. INITIALIZE ALL INTERACTIVE COMPONENTS ON LOAD
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      navigateTo('home');
+      renderHomeServices();
+
+      // Service 01 init
+      setS1Comparator('prev');
+      setS1ScopeTab('prev');
+      filterS1Materials('all');
+
+      // Service 02 init
+      selectSpoolHotspot(1);
+      setS2ScopeTab('shop');
+      updateDnSimulator(5);
+
+      // Service 03 init
+      selectWeldJoint('FW-104');
+      setS3ScopeTab('proc');
+      filterS3Matrix('all');
+
+      // Service 04 init
+      setPgShift('dia');
+      setS4PhaseTab('pre');
+      updatePgWorkforce(4);
+
+      // Service 05 init
+      renderTestBench();
+      setS5ScopeTab('prep');
+      renderDataBookExplorer();
+      calculateTestPressure();
+    });
+  </script>
+</body>
+</html>
