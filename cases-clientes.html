@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Fonts: Plus Jakarta Sans, Rajdhani, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            petrol: {
+              DEFAULT: '#0F344C',
+              dark: '#081E2E',
+              light: '#164A6B',
+              950: '#05131E'
+            },
+            industrial: {
+              DEFAULT: '#F36C21',
+              vibrant: '#FF6B00',
+              dark: '#D45510',
+              light: '#FF8A47'
+            },
+            steel: {
+              DEFAULT: '#4A5568',
+              light: '#718096',
+              dark: '#2D3748'
+            },
+            electric: '#0EA5E9',
+            emerald: '#10B981'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            tech: ['Rajdhani', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .bg-blueprint {
+      background-color: #081E2E;
+      background-image:
+        linear-gradient(to right, rgba(14, 165, 233, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 165, 233, 0.07) 1px, transparent 1px),
+        radial-gradient(circle at 80% 20%, rgba(243, 108, 33, 0.16), transparent 45%);
+      background-size: 32px 32px, 32px 32px, 100% 100%;
+    }
+    .bg-blueprint-light {
+      background-color: #F8FAFC;
+      background-image:
+        linear-gradient(to right, rgba(15, 52, 76, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 52, 76, 0.04) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .page-view {
+      display: none;
+      animation: fadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    input[type="range"].rp-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      outline: none;
+    }
+    input[type="range"].rp-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #F36C21;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(8, 30, 46, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"].rp-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #FF6B00;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .hotspot-ring {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pulseRing 2.2s infinite;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #081E2E; }
+    ::-webkit-scrollbar-thumb { background: #1E4E6E; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #F36C21; }
+
+    /* Highlighted Menu Bar & Mouse Hover Effects */
+    .rp-menu-bar {
+      background: linear-gradient(180deg, rgba(8, 30, 46, 0.96) 0%, rgba(15, 52, 76, 0.96) 100%);
+      border: 1px solid rgba(243, 108, 33, 0.45);
+      box-shadow: 0 8px 24px -4px rgba(5, 19, 30, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .rp-menu-btn {
+      position: relative;
+      display: inline-flex !important;
+      align-items: center;
+      opacity: 1 !important;
+      visibility: visible !important;
+      white-space: nowrap;
+      color: #FFFFFF;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .rp-menu-btn span {
+      display: inline-block !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      max-width: none !important;
+      overflow: visible !important;
+    }
+    .rp-menu-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      width: 0;
+      height: 2.5px;
+      background: #F36C21;
+      border-radius: 999px;
+      transform: translateX(-50%);
+      transition: width 0.22s ease;
+    }
+    .rp-menu-btn:hover {
+      background-color: #F36C21 !important;
+      color: #FFFFFF !important;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(243, 108, 33, 0.45);
+    }
+    .rp-menu-btn:hover::after {
+      width: 72%;
+      background: #FFFFFF;
+    }
+    .rp-submenu {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .rp-has-submenu:hover .rp-submenu,
+    .rp-has-submenu:focus-within .rp-submenu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .rp-has-submenu:hover .rp-submenu-chevron {
+      transform: rotate(180deg);
+      color: #FFFFFF;
+    }
+    .rp-submenu-item {
+      position: relative;
+      transition: all 0.18s ease;
+    }
+    .rp-submenu-item:hover {
+      background-color: #F36C21;
+      color: #FFFFFF;
+      padding-left: 1.25rem;
+    }
+    .rp-service-flyout {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-8px);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .rp-submenu-item:hover .rp-service-flyout,
+    .rp-submenu-item:focus-within .rp-service-flyout {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+  </style>
+  <title>03.3 Clientes Parceiros | Rio Pardo Tubulações e Serviços</title>
+  <meta name="description" content="Conheça os clientes parceiros e grupos industriais atendidos pela Rio Pardo Tubulações e Serviços em Ribas do Rio Pardo e no Mato Grosso do Sul." />
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-industrial selection:text-white">
+  <!-- TOP UTILITY BAR -->
+  <div class="bg-petrol-dark text-slate-300 text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5 text-slate-200 font-medium">
+          <i class="fa-solid fa-location-dot text-industrial"></i>
+          Ribas do Rio Pardo – MS | Polo Industrial & Celulose
+        </span>
+        <span class="hidden md:inline-flex items-center gap-1.5 text-emerald font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald animate-pulse"></span>
+          Mobilização 24/7 & Paradas (PG)
+        </span>
+      </div>
+      <div class="flex items-center gap-4 font-mono text-[11px]">
+        <span class="hidden sm:inline text-slate-400">ASME IX • B31.3 • B16.5 • AWS D1.1 • NR-13</span>
+        <a href="contato-dados-mapa.html" class="text-industrial-light hover:text-white font-semibold transition flex items-center gap-1">
+          <i class="fa-solid fa-headset"></i> Plantão Técnico
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIXED HEADER & MULTI-PAGE NAVIGATION -->
+  <header class="sticky top-0 z-50 bg-petrol/95 backdrop-blur-md border-b border-white/15 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between min-h-20 py-2 gap-2">
+        <!-- Brand Logo -->
+        <a href="index.html" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-12 h-12 rounded-xl bg-petrol-dark border border-white/15 p-1.5 flex items-center justify-center shadow-inner group-hover:border-industrial transition">
+            <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Rio Pardo Tubulações">
+              <circle cx="32" cy="32" r="26" stroke="#0EA5E9" stroke-width="2.5" stroke-dasharray="10 4" opacity="0.65"/>
+              <rect x="27" y="2" width="10" height="4" rx="1" fill="#F36C21"/>
+              <rect x="27" y="58" width="10" height="4" rx="1" fill="#F36C21"/>
+              <rect x="2" y="27" width="4" height="10" rx="1" fill="#0EA5E9"/>
+              <rect x="58" y="27" width="4" height="10" rx="1" fill="#0EA5E9"/>
+              <path d="M16 46V18H28C32.4 18 35.5 20.6 35.5 24.8C35.5 28.4 33.1 30.8 29.4 31.4L36 46H29.6L23.8 32H21.5V46H16ZM21.5 27.3H27.2C29.1 27.3 30.2 26.3 30.2 24.8C30.2 23.2 29.1 22.3 27.2 22.3H21.5V27.3Z" fill="#FFFFFF"/>
+              <path d="M35 46V22H45.5C49.8 22 52.8 24.6 52.8 28.8C52.8 33 49.8 35.6 45.5 35.6H40.5V46H35ZM40.5 31.1H44.9C46.7 31.1 47.8 30.2 47.8 28.8C47.8 27.3 46.7 26.4 44.9 26.4H40.5V31.1Z" fill="#F36C21"/>
+              <path d="M12 49H52" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="12" cy="49" r="2.5" fill="#F36C21"/>
+              <circle cx="52" cy="49" r="2.5" fill="#F36C21"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display font-extrabold text-white text-base sm:text-lg tracking-tight">
+              RIO PARDO
+            </span>
+            <span class="block font-tech font-bold text-industrial text-xs sm:text-sm tracking-widest uppercase">
+              Tubulações e Serviços
+            </span>
+          </div>
+        </a>
+
+        <!-- Always-Visible Top Navigation Menu Bar (4 Main Menus + Dropdowns) -->
+        <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 px-2.5 py-1.5 rounded-2xl rp-menu-bar" aria-label="Navegação Principal">
+          
+          <!-- 01 - Serviços -->
+          <div class="relative rp-has-submenu">
+            <a href="index.html#home-servicos"  data-nav="servicos" class="nav-tab rp-menu-btn  px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold text-white flex items-center gap-2 cursor-pointer">
+              <span>01 - Serviços</span>
+              <i class="fa-solid fa-chevron-down text-[10px] text-industrial rp-submenu-chevron transition-transform duration-200"></i>
+            </a>
+
+            <div class="rp-submenu absolute left-0 top-full pt-2 w-56 z-50">
+              <div class="rounded-2xl bg-petrol-dark border border-industrial/50 shadow-2xl overflow-visible py-1.5">
+                <div class="px-4 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-400 border-b border-white/10">
+                  Especialidades Técnicas
+                </div>
+                <a href="index.html?v=s1"  class="rp-submenu-item w-full text-left px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-100 flex items-center justify-between border-b border-white/5">
+                  <span>01.1 - Serviço 01</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-75"></i>
+                  <span class="rp-service-flyout absolute left-full top-0 ml-2 w-72 px-3.5 py-2.5 rounded-xl bg-petrol-dark border border-industrial shadow-2xl text-xs font-display font-bold text-white leading-snug z-50">
+                    Manutenção Preventiva e Corretiva de Tubulações Industriais
+                  </span>
+                </a>
+                <a href="index.html?v=s2"  class="rp-submenu-item w-full text-left px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-100 flex items-center justify-between border-b border-white/5">
+                  <span>01.2 - Serviço 02</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-75"></i>
+                  <span class="rp-service-flyout absolute left-full top-0 ml-2 w-72 px-3.5 py-2.5 rounded-xl bg-petrol-dark border border-industrial shadow-2xl text-xs font-display font-bold text-white leading-snug z-50">
+                    Fabricação e Montagem de Spools Industriais
+                  </span>
+                </a>
+                <a href="index.html?v=s3"  class="rp-submenu-item w-full text-left px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-100 flex items-center justify-between border-b border-white/5">
+                  <span>01.3 - Serviço 03</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-75"></i>
+                  <span class="rp-service-flyout absolute left-full top-0 ml-2 w-72 px-3.5 py-2.5 rounded-xl bg-petrol-dark border border-industrial shadow-2xl text-xs font-display font-bold text-white leading-snug z-50">
+                    Soldagem Industrial Qualificada e Inspeção de Juntas
+                  </span>
+                </a>
+                <a href="index.html?v=s4"  class="rp-submenu-item w-full text-left px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-100 flex items-center justify-between border-b border-white/5">
+                  <span>01.4 - Serviço 04</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-75"></i>
+                  <span class="rp-service-flyout absolute left-full top-0 ml-2 w-72 px-3.5 py-2.5 rounded-xl bg-petrol-dark border border-industrial shadow-2xl text-xs font-display font-bold text-white leading-snug z-50">
+                    Suporte Técnico e Mobilização para Paradas Programadas (PG)
+                  </span>
+                </a>
+                <a href="index.html?v=s5"  class="rp-submenu-item w-full text-left px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-100 flex items-center justify-between rounded-b-2xl">
+                  <span>01.5 - Serviço 05</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] opacity-75"></i>
+                  <span class="rp-service-flyout absolute left-full top-0 ml-2 w-72 px-3.5 py-2.5 rounded-xl bg-petrol-dark border border-industrial shadow-2xl text-xs font-display font-bold text-white leading-snug z-50">
+                    Testes Hidrostáticos, Pneumáticos e Comissionamento (Data Book)
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 - Sobre nós -->
+          <div class="relative rp-has-submenu">
+            <a href="sobre-historia-valores.html" data-nav="sobre" class="nav-tab rp-menu-btn  px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold text-white flex items-center gap-2 cursor-pointer">
+              <span>02 - Sobre nós</span>
+              <i class="fa-solid fa-chevron-down text-[10px] text-industrial rp-submenu-chevron transition-transform duration-200"></i>
+            </a>
+            <div class="rp-submenu absolute left-0 top-full pt-2 w-64 z-50">
+              <div class="rounded-2xl bg-petrol-dark border border-industrial/50 shadow-2xl overflow-hidden py-1.5">
+                <div class="px-4 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-400 border-b border-white/10">
+                  Institucional
+                </div>
+                <a href="sobre-historia-valores.html" class="rp-submenu-item w-full text-left px-4 py-3 text-xs sm:text-sm font-semibold text-slate-100 flex items-center justify-between">
+                  <span>02.1 - História e Valores da Empresa</span>
+                  <i class="fa-solid fa-arrow-right text-[10px] opacity-75"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 - Provas | Cases -->
+          <div class="relative rp-has-submenu">
+            <a href="cases-portfolio.html" data-nav="cases" class="nav-tab rp-menu-btn bg-industrial text-white shadow-sm px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold text-white flex items-center gap-2 cursor-pointer">
+              <span>03 - Provas | Cases</span>
+              <i class="fa-solid fa-chevron-down text-[10px] text-industrial rp-submenu-chevron transition-transform duration-200"></i>
+            </a>
+            <div class="rp-submenu absolute left-0 top-full pt-2 w-72 z-50">
+              <div class="rounded-2xl bg-petrol-dark border border-industrial/50 shadow-2xl overflow-hidden py-1.5">
+                <div class="px-4 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-400 border-b border-white/10">
+                  Resultados Comprovados
+                </div>
+                <a href="cases-portfolio.html" class="rp-submenu-item w-full text-left px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-100 flex items-center justify-between border-b border-white/5">
+                  <span>03.1 - Portfólio e Antes e Depois</span>
+                  <i class="fa-solid fa-arrow-right text-[10px] opacity-75"></i>
+                </a>
+                <a href="cases-avaliacoes-selos.html" class="rp-submenu-item w-full text-left px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-100 flex items-center justify-between border-b border-white/5">
+                  <span>03.2 - Avaliações e Selos de Qualidade</span>
+                  <i class="fa-solid fa-arrow-right text-[10px] opacity-75"></i>
+                </a>
+                <a href="cases-clientes.html" class="rp-submenu-item w-full text-left px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-100 flex items-center justify-between">
+                  <span>03.3 - Clientes Parceiros (10+ Clientes)</span>
+                  <i class="fa-solid fa-arrow-right text-[10px] opacity-75"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 04 - Contato -->
+          <div class="relative rp-has-submenu">
+            <a href="contato-orcamento.html" data-nav="contato" class="nav-tab rp-menu-btn  px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-display font-bold text-white flex items-center gap-2 cursor-pointer">
+              <span>04 - Contato</span>
+              <i class="fa-solid fa-chevron-down text-[10px] text-industrial rp-submenu-chevron transition-transform duration-200"></i>
+            </a>
+            <div class="rp-submenu absolute right-0 lg:left-0 top-full pt-2 w-72 z-50">
+              <div class="rounded-2xl bg-petrol-dark border border-industrial/50 shadow-2xl overflow-hidden py-1.5">
+                <div class="px-4 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-400 border-b border-white/10">
+                  Atendimento & Engenharia
+                </div>
+                <a href="contato-orcamento.html" class="rp-submenu-item w-full text-left px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-100 flex items-center justify-between border-b border-white/5">
+                  <span>04.1 - Formulário de Orçamento</span>
+                  <i class="fa-solid fa-arrow-right text-[10px] opacity-75"></i>
+                </a>
+                <a href="contato-dados-mapa.html" class="rp-submenu-item w-full text-left px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-100 flex items-center justify-between">
+                  <span>04.2 - Dados de Contato e Mapa</span>
+                  <i class="fa-solid fa-arrow-right text-[10px] opacity-75"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </nav>
+
+        <!-- Action CTA + Mobile Drawer Trigger -->
+        <div class="flex items-center gap-2.5">
+          <a href="contato-orcamento.html" class="hidden sm:inline-flex items-center gap-2 bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-xs px-4 py-2.5 rounded-xl shadow-md shadow-industrial/25 transition transform hover:-translate-y-0.5">
+            <i class="fa-solid fa-file-signature"></i>
+            Solicitar Cotação
+          </a>
+          <button id="mobileMenuBtn" onclick="toggleMobileDrawer()" class="lg:hidden p-2.5 rounded-xl bg-petrol-dark border border-industrial/50 text-white hover:bg-industrial transition" aria-label="Abrir Menu">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div id="mobileDrawerBackdrop" onclick="toggleMobileDrawer()" class="fixed inset-0 bg-petrol-950/80 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+  <aside id="mobileDrawer" class="fixed top-0 right-0 h-full w-80 max-w-[88vw] bg-petrol-dark text-white z-50 transform translate-x-full transition-transform duration-300 ease-out border-l border-white/15 flex flex-col justify-between shadow-2xl">
+    <div class="p-5 overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span class="w-3 h-3 rounded-full bg-industrial"></span>
+          <span class="font-display font-bold text-sm tracking-wide">PORTAL TÉCNICO RP</span>
+        </div>
+        <button onclick="toggleMobileDrawer()" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <p class="text-[11px] font-mono uppercase tracking-wider text-industrial mt-5 mb-2">Menu Principal</p>
+      <div class="space-y-2">
+        <!-- 01 - Serviços -->
+        <div class="rounded-xl bg-petrol/80 border border-industrial/40 overflow-hidden">
+          <button onclick="document.getElementById('mobileSubmenu01').classList.toggle('hidden')" class="rp-menu-btn w-full text-left px-3.5 py-3 text-sm font-display font-bold text-white flex items-center justify-between">
+            <span>01 - Serviços</span>
+            <i class="fa-solid fa-chevron-down text-xs text-industrial"></i>
+          </button>
+          <div id="mobileSubmenu01" class="hidden bg-petrol-950/70 border-t border-white/10 py-1">
+            <a href="index.html?v=s1"  onclick="toggleMobileDrawer()" class="rp-submenu-item w-full text-left px-5 py-2.5 text-xs font-semibold text-slate-200 block">01.1 - Serviço 01 (Manutenção)</a>
+            <a href="index.html?v=s2"  onclick="toggleMobileDrawer()" class="rp-submenu-item w-full text-left px-5 py-2.5 text-xs font-semibold text-slate-200 block">01.2 - Serviço 02 (Spools)</a>
+            <a href="index.html?v=s3"  onclick="toggleMobileDrawer()" class="rp-submenu-item w-full text-left px-5 py-2.5 text-xs font-semibold text-slate-200 block">01.3 - Serviço 03 (Soldagem)</a>
+            <a href="index.html?v=s4"  onclick="toggleMobileDrawer()" class="rp-submenu-item w-full text-left px-5 py-2.5 text-xs font-semibold text-slate-200 block">01.4 - Serviço 04 (Paradas PG)</a>
+            <a href="index.html?v=s5"  onclick="toggleMobileDrawer()" class="rp-submenu-item w-full text-left px-5 py-2.5 text-xs font-semibold text-slate-200 block">01.5 - Serviço 05 (Testes & Data Book)</a>
+          </div>
+        </div>
+
+        <!-- 02 - Sobre nós -->
+        <div class="rounded-xl bg-petrol/80 border border-white/10 overflow-hidden">
+          <button onclick="document.getElementById('mobileSubmenu02').classList.toggle('hidden')" class="rp-menu-btn w-full text-left px-3.5 py-3 text-sm font-display font-bold text-white flex items-center justify-between">
+            <span>02 - Sobre nós</span>
+            <i class="fa-solid fa-chevron-down text-xs text-industrial"></i>
+          </button>
+          <div id="mobileSubmenu02" class="hidden bg-petrol-950/70 border-t border-white/10 py-1">
+            <a href="sobre-historia-valores.html" class="rp-submenu-item w-full text-left px-5 py-2.5 text-xs font-semibold text-slate-200 block">02.1 - História e Valores da Empresa</a>
+          </div>
+        </div>
+
+        <!-- 03 - Provas | Cases -->
+        <div class="rounded-xl bg-petrol/80 border border-white/10 overflow-hidden">
+          <button onclick="document.getElementById('mobileSubmenu03').classList.toggle('hidden')" class="rp-menu-btn w-full text-left px-3.5 py-3 text-sm font-display font-bold text-white flex items-center justify-between">
+            <span>03 - Provas | Cases</span>
+            <i class="fa-solid fa-chevron-down text-xs text-industrial"></i>
+          </button>
+          <div id="mobileSubmenu03" class="hidden bg-petrol-950/70 border-t border-white/10 py-1">
+            <a href="cases-portfolio.html" class="rp-submenu-item w-full text-left px-5 py-2.5 text-xs font-semibold text-slate-200 block">03.1 - Portfólio e Antes e Depois</a>
+            <a href="cases-avaliacoes-selos.html" class="rp-submenu-item w-full text-left px-5 py-2.5 text-xs font-semibold text-slate-200 block">03.2 - Avaliações e Selos de Qualidade</a>
+            <a href="cases-clientes.html" class="rp-submenu-item w-full text-left px-5 py-2.5 text-xs font-semibold text-slate-200 block">03.3 - Clientes Parceiros (10+)</a>
+          </div>
+        </div>
+
+        <!-- 04 - Contato -->
+        <div class="rounded-xl bg-petrol/80 border border-white/10 overflow-hidden">
+          <button onclick="document.getElementById('mobileSubmenu04').classList.toggle('hidden')" class="rp-menu-btn w-full text-left px-3.5 py-3 text-sm font-display font-bold text-white flex items-center justify-between">
+            <span>04 - Contato</span>
+            <i class="fa-solid fa-chevron-down text-xs text-industrial"></i>
+          </button>
+          <div id="mobileSubmenu04" class="hidden bg-petrol-950/70 border-t border-white/10 py-1">
+            <a href="contato-orcamento.html" class="rp-submenu-item w-full text-left px-5 py-2.5 text-xs font-semibold text-slate-200 block">04.1 - Formulário de Orçamento</a>
+            <a href="contato-dados-mapa.html" class="rp-submenu-item w-full text-left px-5 py-2.5 text-xs font-semibold text-slate-200 block">04.2 - Dados de Contato e Mapa</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-5 border-t border-white/10 bg-petrol-950/60">
+      <a href="contato-orcamento.html" class="w-full py-3 rounded-xl bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition">
+        <i class="fa-solid fa-paper-plane"></i> Solicitar Cotação Rápida
+      </a>
+    </div>
+  </aside>
+  <main>
+    <!-- HERO SECTION -->
+    <section class="bg-blueprint text-white py-14 lg:py-20 border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-2 text-xs font-mono text-slate-400 mb-4">
+          <a href="index.html" class="hover:text-white transition"><i class="fa-solid fa-house mr-1"></i> Início</a>
+          <span>/</span>
+          <span>03 - Provas | Cases</span>
+          <span>/</span>
+          <span class="text-industrial font-bold">03.3 - Clientes Parceiros</span>
+        </div>
+
+        <div class="max-w-3xl space-y-4">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-industrial/20 border border-industrial text-industrial-light text-xs font-bold">
+            <i class="fa-solid fa-handshake"></i> Alianças Industriais Estratégicas
+          </span>
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-tight">
+            Clientes Parceiros & <span class="text-industrial">Complexos Atendidos</span>
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+            Atuamos lado a lado com líderes dos setores de celulose e papel, energia e cogeração, química industrial, bioenergia e infraestrutura pesada em Ribas do Rio Pardo e todo o Mato Grosso do Sul.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTES PARCEIROS GRID (12 CLIENTES) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono text-xs font-bold uppercase tracking-wider text-petrol bg-petrol/10 px-3 py-1 rounded-full">
+            12 Parceiros Industriais
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-petrol mt-2">
+            Empresas que Confiam na Nossa Engenharia
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="clientFilterBtns">
+          <button onclick="filterClients('all')" data-ccat="all" class="px-4 py-2 rounded-xl text-xs font-bold bg-petrol text-white">Todos (12)</button>
+          <button onclick="filterClients('celulose')" data-ccat="celulose" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700 hover:bg-slate-300">Celulose & Papel</button>
+          <button onclick="filterClients('energia')" data-ccat="energia" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700 hover:bg-slate-300">Energia & Bioenergia</button>
+          <button onclick="filterClients('quimica')" data-ccat="quimica" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700 hover:bg-slate-300">Química & Agroindústria</button>
+        </div>
+      </div>
+
+      <div id="clientsPartnerGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <!-- Banner CTA -->
+      <div class="rounded-3xl bg-petrol text-white p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+        <div class="space-y-2">
+          <span class="font-mono text-xs text-electric font-bold uppercase">Homologação de Fornecedores</span>
+          <h3 class="font-display font-extrabold text-2xl">Deseja Homologar a Rio Pardo Tubulações na Sua Planta?</h3>
+          <p class="text-sm text-slate-300">Disponibilizamos nosso dossiê completo de certificações ISO, EPS/RQPS, certidões negativas e portfólio técnico.</p>
+        </div>
+        <a href="contato-orcamento.html" class="px-6 py-3.5 rounded-xl bg-industrial hover:bg-industrial-vibrant text-white font-display font-bold text-sm transition shrink-0">
+          Solicitar Dossiê & Cotação
+        </a>
+      </div>
+    </section>
+  </main>
+  <!-- UNIFIED INSTITUTIONAL FOOTER -->
+  <footer class="bg-petrol-950 text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+        <div class="lg:col-span-4 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3 h-3 rounded-full bg-industrial"></span>
+            <span class="font-display font-extrabold text-white text-lg">RIO PARDO TUBULAÇÕES</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            “Precisão e segurança em cada conexão.” Engenharia de tubulações industriais, pré-fabricação de spools, soldagem qualificada, paradas programadas (PG) e comissionamento em Ribas do Rio Pardo – MS.
+          </p>
+          <div class="font-mono text-[11px] text-emerald">
+            <i class="fa-solid fa-shield-check mr-1"></i> Conformidade ASME IX • B31.3 • AWS D1.1 • NR-13
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-2">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">Mapa de Navegação do Portal</h4>
+          <ul class="grid sm:grid-cols-2 gap-2 text-xs">
+            <li><a href="index.html" class="hover:text-industrial transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-industrial"></i> 01 - Início & Serviços</a></li>
+            <li><a href="sobre-historia-valores.html" class="hover:text-industrial transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-industrial"></i> 02.1 - História e Valores</a></li>
+            <li><a href="cases-portfolio.html" class="hover:text-industrial transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-industrial"></i> 03.1 - Portfólio & Antes/Depois</a></li>
+            <li><a href="cases-avaliacoes-selos.html" class="hover:text-industrial transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-industrial"></i> 03.2 - Avaliações e Selos</a></li>
+            <li><a href="cases-clientes.html" class="hover:text-industrial transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-industrial"></i> 03.3 - Clientes Parceiros</a></li>
+            <li><a href="contato-orcamento.html" class="hover:text-industrial transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-industrial"></i> 04.1 - Orçamento Técnico</a></li>
+            <li><a href="contato-dados-mapa.html" class="hover:text-industrial transition flex items-center gap-1.5"><i class="fa-solid fa-chevron-right text-[9px] text-industrial"></i> 04.2 - Contato & Mapa</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3 space-y-3">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Base Operacional</h4>
+          <p class="text-xs text-slate-400">Av. Industrial Eng. Carlos Lacerda, 1450 – Distrito Industrial, Ribas do Rio Pardo – MS.</p>
+          <a href="contato-dados-mapa.html" class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-mono text-xs font-semibold flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-map-location-dot text-electric"></i> Ver Localização no Mapa
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <span>© 2026 Rio Pardo Tubulações e Serviços Ltda. Ribas do Rio Pardo – MS. Dados ilustrativos para projeto acadêmico.</span>
+        <span class="font-mono">Portal Multi-Página v3.0</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobileDrawer');
+      const backdrop = document.getElementById('mobileDrawerBackdrop');
+      const isOpen = !drawer.classList.contains('translate-x-full');
+      if (isOpen) {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      } else {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+    }
+  </script>
+  <script>
+    const partnerClients = [
+      {
+        num: '01',
+        cat: 'celulose',
+        sigla: 'SZ-RP',
+        name: 'Suzano S.A. – Unidade Ribas do Rio Pardo',
+        sector: 'Celulose & Papel (Polo Cerrado)',
+        city: 'Ribas do Rio Pardo – MS',
+        scope: 'Pré-fabricação de spools inox/carbono, tie-ins de utilidades, suporte a Paradas Gerais (PG) e comissionamento NR-13.',
+        color: 'bg-petrol'
+      },
+      {
+        num: '02',
+        cat: 'energia',
+        sigla: 'UTE-RP',
+        name: 'Termelétrica Rio Pardo Bioenergia S.A.',
+        sector: 'Geração de Energia & Vapor',
+        city: 'Ribas do Rio Pardo – MS',
+        scope: 'Manutenção preventiva e corretiva em linhas de vapor de alta pressão (42 bar), condensado e válvulas de controle.',
+        color: 'bg-industrial'
+      },
+      {
+        num: '03',
+        cat: 'quimica',
+        sigla: 'QM-CO',
+        name: 'Química Centro-Oeste Insumos Industriais',
+        sector: 'Química Industrial (Cloro-Soda)',
+        city: 'Três Lagoas – MS',
+        scope: 'Montagem de linhas de soda cáustica, ácido sulfúrico e dióxido de cloro em aço inox 316L e Duplex 2205.',
+        color: 'bg-electric'
+      },
+      {
+        num: '04',
+        cat: 'celulose',
+        sigla: 'EL-MS',
+        name: 'Eldorado Brasil Celulose – Operações Florestais & Planta',
+        sector: 'Celulose & Energia Renovável',
+        city: 'Três Lagoas – MS',
+        scope: 'Fabricação de spools sob medida, soldagem qualificada TIG/SMAW e ensaios não destrutivos em paradas programadas.',
+        color: 'bg-emerald'
+      },
+      {
+        num: '05',
+        cat: 'energia',
+        sigla: 'AG-MS',
+        name: 'Usina Água Clara Bioenergia & Etanol',
+        sector: 'Sucroenergético & Etanol',
+        city: 'Água Clara – MS',
+        scope: 'Retrofit de tubulações de caldo, vapor vegetal, destilarias e testes hidrostáticos em vasos e linhas NR-13.',
+        color: 'bg-petrol-light'
+      },
+      {
+        num: '06',
+        cat: 'quimica',
+        sigla: 'FR-RP',
+        name: 'Frigorífico Industrial Vale do Pardo',
+        sector: 'Agroindústria & Refrigeração Industrial',
+        city: 'Ribas do Rio Pardo – MS',
+        scope: 'Redes de amônia, água gelada, vapor de higienização e caldeiraria sanitária com solda orbital/TIG.',
+        color: 'bg-petrol'
+      },
+      {
+        num: '07',
+        cat: 'celulose',
+        sigla: 'KP-MS',
+        name: 'Klabin S.A. – Unidade Logística & Florestal MS',
+        sector: 'Papel, Embalagens & Celulose',
+        city: 'Região Leste – MS',
+        scope: 'Suporte técnico de manutenção mecânica, fabricação de suportes estruturais (pipe-racks) e redes de hidrantes.',
+        color: 'bg-industrial'
+      },
+      {
+        num: '08',
+        cat: 'energia',
+        sigla: 'CG-MS',
+        name: 'MS Gás – Companhia de Gás do Estado de MS',
+        sector: 'Infraestrutura & Distribuição de Gás Natural',
+        city: 'Campo Grande / Ribas – MS',
+        scope: 'Montagem de estações de regulagem e medição (ERM), soldagem qualificada API 1104 e testes pneumáticos RBC.',
+        color: 'bg-electric'
+      },
+      {
+        num: '09',
+        cat: 'quimica',
+        sigla: 'FT-CG',
+        name: 'Fertilizantes Pantanal Agroindustrial',
+        sector: 'Química & Fertilizantes',
+        city: 'Campo Grande – MS',
+        scope: 'Substituição de trechos corroídos, revestimentos anticorrosivos e manutenção de válvulas industriais.',
+        color: 'bg-emerald'
+      },
+      {
+        num: '10',
+        cat: 'energia',
+        sigla: 'BM-MS',
+        name: 'Biomassa Cerrado Geração Elétrica Ltda.',
+        sector: 'Energia Térmica de Biomassa',
+        city: 'Ribas do Rio Pardo – MS',
+        scope: 'Manutenção de linhas de alimentação de caldeira, sopradores de fuligem e comissionamento com Data Book.',
+        color: 'bg-petrol-light'
+      },
+      {
+        num: '11',
+        cat: 'quimica',
+        sigla: 'MN-MS',
+        name: 'Mineradora Serra da Bodoquena S.A.',
+        sector: 'Mineração & Beneficiamento',
+        city: 'Bodoquena / Corumbá – MS',
+        scope: 'Adutoras de polpa de minério, tubulações de grande diâmetro (> 24") e paradas corretivas emergenciais.',
+        color: 'bg-petrol'
+      },
+      {
+        num: '12',
+        cat: 'celulose',
+        sigla: 'MD-RP',
+        name: 'Madeireira & Painéis Rio Pardo Industrial',
+        sector: 'Indústria Florestal & Painéis MDF',
+        city: 'Ribas do Rio Pardo – MS',
+        scope: 'Redes de óleo térmico, vapor de prensas contínuas, ar comprimido e adequação integral à NR-13.',
+        color: 'bg-industrial'
+      }
+    ];
+
+    function renderClients(cat) {
+      const list = cat === 'all' ? partnerClients : partnerClients.filter(c => c.cat === cat);
+      document.getElementById('clientsPartnerGrid').innerHTML = list.map(c => `
+        <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-petrol transition flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-xl ${c.color} text-white font-display font-extrabold text-sm flex items-center justify-center shadow-inner">
+                ${c.sigla}
+              </div>
+              <span class="font-mono text-xs font-bold text-slate-400">PARCEIRO #${c.num}</span>
+            </div>
+            <div>
+              <span class="inline-block font-mono text-[11px] font-bold text-industrial uppercase">${c.sector}</span>
+              <h3 class="font-display font-extrabold text-lg text-petrol mt-0.5 leading-snug">${c.name}</h3>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">${c.scope}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 font-medium">
+            <span><i class="fa-solid fa-location-dot text-industrial mr-1"></i> ${c.city}</span>
+            <span class="text-emerald font-mono text-[11px] font-bold">ATIVO</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterClients(cat) {
+      document.querySelectorAll('#clientFilterBtns button').forEach(b => {
+        b.className = b.getAttribute('data-ccat') === cat
+          ? 'px-4 py-2 rounded-xl text-xs font-bold bg-petrol text-white'
+          : 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-700 hover:bg-slate-300';
+      });
+      renderClients(cat);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => renderClients('all'));
+  </script>
+</body>
+</html>
